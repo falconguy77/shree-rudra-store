@@ -431,6 +431,7 @@ export default function App() {
   };
 
   const toggleOrderDone = async (row: any) => {
+    if (row.status === 'Cancelled') return;
     const isDone = row.status === 'Completed' || Boolean(row.completed);
     const nextDone = !isDone;
     const nextStatus = nextDone ? 'Completed' : 'Pending';
@@ -1604,14 +1605,19 @@ export default function App() {
                               </div>
                             </td>
                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                              <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs">
+                              <label
+                                className={`inline-flex items-center gap-1.5 text-xs ${
+                                  row.status === 'Cancelled' ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
+                                }`}
+                              >
                                 <input
                                   type="checkbox"
+                                  disabled={row.status === 'Cancelled'}
                                   checked={row.status === 'Completed' || Boolean(row.completed)}
                                   onChange={() => toggleOrderDone(row)}
                                   className="h-4 w-4 accent-emerald-500"
                                 />
-                                <span>Done</span>
+                                <span>{row.status === 'Cancelled' ? 'Cancelled' : 'Done'}</span>
                               </label>
                             </td>
                             <td className="py-2 px-3 text-center whitespace-nowrap">
