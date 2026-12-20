@@ -1061,7 +1061,11 @@ export default function App() {
                 </span>
               )}
             </button>
- {/* ==================== CUSTOMER STOREFRONT VIEW (SEAGM-STYLE) ==================== */}
+          </nav>
+        </div>
+      </header>
+
+      {/* ==================== CUSTOMER STOREFRONT VIEW (SEAGM-STYLE) ==================== */}
       {activeView === 'store' && (() => {
         const q = storeSearch.trim().toLowerCase();
         const activeCategoryObj = categories.find((c) => c.name === storeCategory) || categories[0];
@@ -1613,11 +1617,6 @@ export default function App() {
         </main>
         );
       })()}
-
-      div>
-          </div>
-        </main>
-      )}
 
       {/* ==================== ADMIN LOGIN VIEW ==================== */}
       {activeView === 'admin' && !isAdminAuthenticated && (
