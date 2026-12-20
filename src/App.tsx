@@ -32,7 +32,8 @@ import {
   LogOut,
   Eye,
   EyeOff,
-  KeyRound
+  KeyRound,
+  Upload
 } from 'lucide-react';
 
 // Helper: Format numbers in European/Spreadsheet style (e.g., 15.200,00 NPR)
@@ -128,6 +129,25 @@ const getTodayFormatted = () => {
   return `${day}.${month}.${year}`;
 };
 
+// Helper: Upload image from PC to VPS /api/upload endpoint
+// Returns the real public URL (e.g. /uploads/12345-item.jpg) so ALL customers can see it
+const uploadImageToServer = async (file) => {
+  const formData = new FormData();
+  formData.append('image', file);
+  const res = await fetch('/api/upload', {
+    method: 'POST',
+    body: formData,
+  });
+  if (!res.ok) {
+    throw new Error(`Upload failed (HTTP ${res.status})`);
+  }
+  const data = await res.json();
+  if (!data || !data.url) {
+    throw new Error('Server did not return an image URL');
+  }
+  return data.url;
+};
+
 export default function App() {
   // Active Top View: 'store' | 'admin'
   const [activeView, setActiveView] = useState('store');
@@ -209,9 +229,11 @@ export default function App() {
     }
   });
 
-  // Forms for Menu Items Tab
+  // Forms & Upload Status for Menu Items Tab
   const [newGameName, setNewGameName] = useState('');
   const [newGameImage, setNewGameImage] = useState('');
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string>('');
   const [menuItemForm, setMenuItemForm] = useState({
     category: 'PUBG Mobile UC',
     label: '',
@@ -299,6 +321,24 @@ export default function App() {
       console.error('Failed to save admin credentials', e);
     }
   }, [adminCredentials]);
+
+  // Unified PC File Upload Handler (calls VPS /api/upload)
+  const handleServerFileUpload = async (file, key, onUrlReady) => {
+    if (!file) return;
+    setUploadError('');
+    setUploadingKey(key);
+    try {
+      const url = await uploadImageToServer(file);
+      onUrlReady(url);
+    } catch (err) {
+      console.error(err);
+      setUploadError(
+        `Upload fehlgeschlagen: ${err.message || 'Server /api/upload nicht erreichbar'}.`
+      );
+    } finally {
+      setUploadingKey(null);
+    }
+  };
 
   // Menu Items & Games Handlers
   const handleAddGame = (e) => {
@@ -1627,8 +1667,20 @@ export default function App() {
               </div>
             </>
           ) : adminTab === 'menu' ? (
-            /* ==================== MENU ITEMS & GAMES SUB-TAB ==================== */
+            /* ==================== MENU ITEMS & GAMES SUB-TAB (WITH PC -> SERVER UPLOAD) ==================== */
             <div className="space-y-6">
+              {uploadError && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    {uploadError}
+                  </span>
+                  <button type="button" onClick={() => setUploadError('')} className="text-rose-200 hover:text-white cursor-pointer">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
               {/* 1. Neues Spiel hinzufügen */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
                 <h3 className="text-base font-bold text-white mb-1 flex items-center gap-2">
@@ -1638,32 +1690,52 @@ export default function App() {
                 <p className="text-xs text-slate-400 mb-4">
                   Jedes neue Spiel erscheint automatisch als Tab auf der Customer-Seite und im Dropdown unten.
                 </p>
-                <form onSubmit={handleAddGame} className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <form onSubmit={handleAddGame} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                   <input
                     required
                     type="text"
                     value={newGameName}
                     onChange={(e) => setNewGameName(e.target.value)}
                     placeholder="Spielname (z. B. Valorant VP)"
-                    className="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    className="md:col-span-4 px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
                   />
-                  <input
-                    type="text"
-                    value={newGameImage}
-                    onChange={(e) => setNewGameImage(e.target.value)}
-                    placeholder="Bild-Pfad (optional, z. B. /images/products/valorant.jpg)"
-                    className="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <div className="md:col-span-5 flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={newGameImage}
+                      onChange={(e) => setNewGameImage(e.target.value)}
+                      placeholder="/uploads/... oder Bild vom PC wählen"
+                      className="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    />
+                    <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-sky-300 cursor-pointer whitespace-nowrap shrink-0">
+                      <Upload className="w-3.5 h-3.5" />
+                      {uploadingKey === 'new-game' ? 'Lädt...' : 'PC Bild'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        disabled={uploadingKey === 'new-game'}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = '';
+                          handleServerFileUpload(file, 'new-game', (url) => setNewGameImage(url));
+                        }}
+                      />
+                    </label>
+                    {newGameImage && (
+                      <img src={newGameImage} alt="Game preview" className="w-9 h-9 rounded-lg object-cover border border-slate-700 shrink-0" />
+                    )}
+                  </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer"
+                    className="md:col-span-3 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer"
                   >
                     + Spiel hinzufügen
                   </button>
                 </form>
               </div>
 
-              {/* 2. Neuen Artikel (Menu Item) mit Bild hinzufügen */}
+              {/* 2. Neuen Artikel (Menu Item) mit Server-Bild-Upload hinzufügen */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
                 <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
                   <Plus className="w-5 h-5 text-emerald-400" />
@@ -1736,15 +1808,32 @@ export default function App() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Bild-Pfad oder URL</label>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Bild vom PC hochladen (VPS /uploads/) oder URL</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="text"
                         value={menuItemForm.image}
                         onChange={(e) => setMenuItemForm({ ...menuItemForm, image: e.target.value })}
-                        placeholder="/images/products/pubg-uc.jpg"
+                        placeholder="/uploads/... oder /images/products/pubg-uc.jpg"
                         className="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
                       />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer whitespace-nowrap shrink-0">
+                        <Upload className="w-3.5 h-3.5" />
+                        {uploadingKey === 'new-item' ? 'Lädt...' : 'Bild wählen'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          disabled={uploadingKey === 'new-item'}
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = '';
+                            handleServerFileUpload(file, 'new-item', (url) =>
+                              setMenuItemForm((prev) => ({ ...prev, image: url }))
+                            );
+                          }}
+                        />
+                      </label>
                       {menuItemForm.image && (
                         <img
                           src={menuItemForm.image}
@@ -1765,7 +1854,7 @@ export default function App() {
                 </form>
               </div>
 
-              {/* 3. Bestehende Artikel mit Bild & Filter */}
+              {/* 3. Bestehende Artikel mit PC-Upload-Button & Filter */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
                 <div className="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-base font-bold text-white">Alle Menu Items ({packages.length})</h3>
@@ -1781,13 +1870,13 @@ export default function App() {
                   </select>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm border-collapse min-w-[750px]">
+                  <table className="w-full text-sm border-collapse min-w-[820px]">
                     <thead>
                       <tr className="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
                         <th className="py-3 px-4 text-left">Bild</th>
                         <th className="py-3 px-4 text-left">Spiel</th>
                         <th className="py-3 px-4 text-left">Artikel</th>
-                        <th className="py-3 px-4 text-left">Bild-Pfad / URL</th>
+                        <th className="py-3 px-4 text-left">Bild-Pfad / Upload vom PC</th>
                         <th className="py-3 px-4 text-right">Preis (NPR)</th>
                         <th className="py-3 px-4 text-center">Aktion</th>
                       </tr>
@@ -1813,13 +1902,32 @@ export default function App() {
                             <td className="py-2.5 px-4 text-xs text-slate-300">{pkg.category}</td>
                             <td className="py-2.5 px-4 font-bold text-white">{pkg.label}</td>
                             <td className="py-2.5 px-4">
-                              <input
-                                type="text"
-                                value={pkg.image || ''}
-                                onChange={(e) => updatePackageText(pkg.id, 'image', e.target.value)}
-                                placeholder="/images/products/..."
-                                className="w-full min-w-[180px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
-                              />
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={pkg.image || ''}
+                                  onChange={(e) => updatePackageText(pkg.id, 'image', e.target.value)}
+                                  placeholder="/uploads/..."
+                                  className="flex-1 min-w-[160px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                                />
+                                <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-sky-300 cursor-pointer whitespace-nowrap shrink-0">
+                                  <Upload className="w-3 h-3" />
+                                  {uploadingKey === pkg.id ? 'Lädt...' : 'Upload'}
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    disabled={uploadingKey === pkg.id}
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      e.target.value = '';
+                                      handleServerFileUpload(file, pkg.id, (url) =>
+                                        updatePackageText(pkg.id, 'image', url)
+                                      );
+                                    }}
+                                  />
+                                </label>
+                              </div>
                             </td>
                             <td className="py-2.5 px-4 text-right font-mono text-emerald-400">
                               {formatNPR(pkg.cashIn, 0)}
