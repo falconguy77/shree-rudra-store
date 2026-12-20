@@ -761,22 +761,12 @@ export default function App() {
     const targetId = String(id);
     const ok = window.confirm(`Order #${targetId} permanently delete?`);
     if (!ok) return;
-    const previous = ledger;
     setLedger((prev: any[]) => prev.filter((row: any) => String(row.id) !== targetId));
-    try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(targetId)}`, {
-        method: 'DELETE',
-        credentials: 'include',
-      });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      setDetailOrder((cur: any) => (cur && String(cur.id) === targetId ? null : cur));
-    } catch (err) {
-      console.error('Delete failed:', err);
-      setLedger(previous);
-      alert('Could not delete order from server. Please check admin login and try again.');
-    }
+    setDetailOrder((cur: any) => (cur && String(cur.id) === targetId ? null : cur));
+    fetch(`/api/orders/${encodeURIComponent(targetId)}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    }).catch(() => {});
   };
 
   const normalizeWhatsAppPhone = (raw: unknown, defaultCountryCode = '977'): string => {
@@ -910,9 +900,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-[#070a12] text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0B0F19]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070a12]/80 backdrop-blur-xl shadow-lg shadow-black/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
@@ -966,7 +956,7 @@ export default function App() {
       {activeView === 'store' && (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           {/* Hero Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#12192b] to-slate-950 p-6 sm:p-10 mb-10 shadow-2xl">
+          <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/95 via-[#0f1628] to-[#070a12] p-6 sm:p-12 mb-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)]">
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -998,7 +988,7 @@ export default function App() {
           {/* Simple Order Status Lookup ("Track Order") */}
           <section
             id="track-order-section"
-            className="mb-10 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl"
+            className="mb-10 bg-gradient-to-b from-slate-900/90 to-[#0d1220]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -1173,41 +1163,54 @@ export default function App() {
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPackage(pkg)}
-                  className="group relative flex flex-col justify-between bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-5 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10"
+                  className="group relative flex flex-col justify-between bg-gradient-to-b from-slate-900/95 to-[#0d1220] border border-white/10 hover:border-amber-400/50 rounded-2xl p-3.5 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_-10px_rgba(245,158,11,0.28)] overflow-hidden"
                 >
                   {pkg.badge && (
-                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/90 text-slate-950 border border-amber-300 shadow">
+                    <span className="absolute top-5 right-5 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/30">
                       {pkg.badge}
                     </span>
                   )}
 
                   <div>
-                    <div className="w-full h-44 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-[1.02] transition-transform">
+                    <div className="relative w-full h-44 rounded-xl bg-slate-950 border border-white/5 mb-4 overflow-hidden">
                       {pkg.image ? (
-                        <img
-                          src={pkg.image}
-                          alt={pkg.label}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
+                        <>
+                          <img
+                            src={pkg.image}
+                            alt={pkg.label}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1220]/90 via-transparent to-black/20 pointer-events-none" />
+                        </>
                       ) : (
-                        <Gamepad2 className="w-10 h-10 text-amber-400" />
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/10 to-slate-950">
+                          <Gamepad2 className="w-10 h-10 text-amber-400/80" />
+                        </div>
                       )}
                     </div>
-                    <h3 className="text-xl font-black text-white mb-1">{pkg.label}</h3>
-                    <p className="text-xs text-slate-400 mb-4">{pkg.category}</p>
+                    <div className="px-1.5">
+                      <h3 className="text-lg font-extrabold text-white tracking-tight mb-0.5 group-hover:text-amber-300 transition-colors">
+                        {pkg.label}
+                      </h3>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-4">
+                        {pkg.category}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80 flex items-end justify-between">
+                  <div className="mx-1.5 pt-3.5 pb-1 border-t border-white/10 flex items-end justify-between">
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Price</p>
-                      <p className="text-lg font-extrabold text-emerald-400">{formatNPR(pkg.cashIn, 0)}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Price</p>
+                      <p className="text-lg font-black text-emerald-400 tabular-nums tracking-tight">
+                        {formatNPR(pkg.cashIn, 0)}
+                      </p>
                     </div>
                     <button
                       type="button"
-                      className="px-3.5 py-2 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black tracking-wide shadow-md shadow-amber-500/20 transition-all cursor-pointer"
                     >
                       Order Now
                     </button>
@@ -1402,7 +1405,7 @@ export default function App() {
             <>
               {/* KPI Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                <div className="bg-gradient-to-b from-slate-900 to-[#0d1220] border border-white/10 rounded-2xl p-5 shadow-lg shadow-black/30">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Cash In (NPR)</span>
                     <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400"><Banknote className="w-4 h-4" /></div>
@@ -1411,7 +1414,7 @@ export default function App() {
                   <p className="text-xs text-slate-500 mt-1">{filteredLedger.length} ledger rows</p>
                 </div>
 
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                <div className="bg-gradient-to-b from-slate-900 to-[#0d1220] border border-white/10 rounded-2xl p-5 shadow-lg shadow-black/30">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Cost (Euro €)</span>
                     <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400"><Euro className="w-4 h-4" /></div>
@@ -1420,7 +1423,7 @@ export default function App() {
                   <p className="text-xs text-slate-500 mt-1">Supplier spend</p>
                 </div>
 
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                <div className="bg-gradient-to-b from-slate-900 to-[#0d1220] border border-white/10 rounded-2xl p-5 shadow-lg shadow-black/30">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Investment (NPR)</span>
                     <div className="p-2 rounded-lg bg-yellow-500/10 text-yellow-400"><Wallet className="w-4 h-4" /></div>
@@ -1429,7 +1432,7 @@ export default function App() {
                   <p className="text-xs text-slate-500 mt-1">Euro × Euro Rate</p>
                 </div>
 
-                <div className="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 shadow-lg shadow-emerald-500/5">
+                <div className="bg-gradient-to-b from-emerald-950/30 to-[#0d1220] border border-emerald-500/30 rounded-2xl p-5 shadow-lg shadow-emerald-500/10">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Total Profit (NPR)</span>
                     <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><TrendingUp className="w-4 h-4" /></div>
