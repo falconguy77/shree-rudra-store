@@ -2397,7 +2397,7 @@ export default function App() {
                   </a>
                 </div>
               ) : (
-                <p className="text-xs text-slate-500">No screenshot uploaded with this order.</p>
+                <p className="text   -xs text-slate-500">No screenshot uploaded with this order.</p>
               )}
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
