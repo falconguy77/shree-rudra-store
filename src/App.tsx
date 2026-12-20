@@ -624,6 +624,7 @@ export default function App() {
 
   // Customer Store State
   const [storeCategory, setStoreCategory] = useState('PUBG Mobile UC');
+  const [storeSearch, setStoreSearch] = useState('');
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [orderForm, setOrderForm] = useState({
     customerName: '',
@@ -1060,47 +1061,412 @@ export default function App() {
                 </span>
               )}
             </button>
-          </nav>
-        </div>
-      </header>
+ {/* ==================== CUSTOMER STOREFRONT VIEW (SEAGM-STYLE) ==================== */}
+      {activeView === 'store' && (() => {
+        const q = storeSearch.trim().toLowerCase();
+        const activeCategoryObj = categories.find((c) => c.name === storeCategory) || categories[0];
+        const categoryPackages = packages.filter((p) => {
+          const matchesCat = p.category === storeCategory;
+          const matchesQ =
+            !q ||
+            (p.label || '').toLowerCase().includes(q) ||
+            (p.category || '').toLowerCase().includes(q) ||
+            (p.badge || '').toLowerCase().includes(q);
+          return matchesCat && matchesQ;
+        });
+        const activePack =
+          (selectedPackage && selectedPackage.category === storeCategory ? selectedPackage : null) ||
+          categoryPackages[0] ||
+          null;
+        const activeQty = Math.max(1, parseInt(orderForm.quantity, 10) || 1);
+        const totalNPR = activePack ? Number(activePack.cashIn) * activeQty : 0;
 
-      {/* ==================== CUSTOMER STOREFRONT VIEW ==================== */}
-      {activeView === 'store' && (
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          {/* Hero Section */}
-          <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/95 via-[#0f1628] to-[#070a12] p-6 sm:p-12 mb-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)]">
+        return (
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+          {/* Compact Store Header + Search + Quick Badges */}
+          <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/95 via-[#0f1628] to-[#070a12] p-5 sm:p-7 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)]">
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Trusted &amp; Instant Delivery Across Nepal
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-bold uppercase tracking-wider mb-3">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Direct Top-Up • Instant Queue
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                  SHREE RUDRA <span className="text-amber-400">STORE</span>
+                </h2>
+                <p className="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
+                  Select a game, tap your pack, enter your Player ID (UID), and check out on one screen. No password ever required.
+                </p>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-                SHREE RUDRA <span className="text-amber-400">STORE</span>
-              </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                Digital Service Business — Fast &amp; Trusted PUBG Mobile UC, Royale Pass, and In-Game Top-Ups. Select your package below, enter your Player ID, and place your order in seconds.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
-                <span className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60">
-                  <Zap className="w-4 h-4 text-amber-400" /> Instant Processing
-                </span>
-                <span className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60">
-                  <Wallet className="w-4 h-4 text-emerald-400" /> eSewa, Khalti &amp; Bank
-                </span>
-                <span className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60">
-                  <ShieldCheck className="w-4 h-4 text-sky-400" /> 100% Safe UID Top-Up
-                </span>
+
+              <div className="w-full lg:w-[380px] space-y-3">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={storeSearch}
+                    onChange={(e) => setStoreSearch(e.target.value)}
+                    placeholder="Search UC pack, Royale Pass, Diamonds..."
+                    className="w-full pl-10 pr-9 py-2.5 bg-slate-950/90 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                  />
+                  {storeSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setStoreSearch('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/60">
+                    <Zap className="w-3.5 h-3.5 text-amber-400" /> Fast UID Delivery
+                  </span>
+                  <span className="inline-flex items-center gap-1 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/60">
+                    <Wallet className="w-3.5 h-3.5 text-emerald-400" /> eSewa / Khalti / Bank
+                  </span>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Simple Order Status Lookup ("Track Order") */}
+          {/* SEAGM-style Game Selector Strip */}
+          <section>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Choose Game / Service
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('track-order-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }}
+                className="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+                Track Existing Order
+              </button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+                const active = storeCategory === cat.name;
+                return (
+                  <button
+                    key={cat.name}
+                    type="button"
+                    onClick={() => {
+                      setStoreCategory(cat.name);
+                      const first = packages.find((p) => p.category === cat.name) || null;
+                      setSelectedPackage(first);
+                    }}
+                    className={`flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                      active
+                        ? 'bg-gradient-to-r from-amber-500/20 to-slate-900 border-amber-400 shadow-lg shadow-amber-500/15'
+                        : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'
+                    }`}
+                  >
+                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-slate-950 border border-white/10 shrink-0 flex items-center justify-center">
+                      {cat.image ? (
+                        <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                      ) : (
+                        <Icon className={`w-5 h-5 ${active ? 'text-amber-400' : 'text-slate-400'}`} />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className={`text-xs sm:text-sm font-bold truncate ${active ? 'text-white' : 'text-slate-200'}`}>
+                        {cat.name}
+                      </p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-400/90 mt-0.5">
+                        Direct Top-Up
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 2-Column SEAGM-Style Product & Checkout Flow */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* LEFT COLUMN: Game Banner + Step 1 Denomination Tile Grid */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Game Info Card */}
+              <div className="bg-slate-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shrink-0 flex items-center justify-center">
+                  {activeCategoryObj?.image ? (
+                    <img src={activeCategoryObj.image} alt={storeCategory} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  ) : (
+                    <Gamepad2 className="w-8 h-8 text-amber-400" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      Global UID
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                      Instant Queue
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-white truncate">{storeCategory}</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Double-check your Player ID before paying — top-ups are processed directly to the UID provided.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 1: Select Denomination / Pack */}
+              <div className="bg-slate-900/90 border border-white/10 rounded-2xl p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h4 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">1</span>
+                    Select Recharge Pack
+                  </h4>
+                  <span className="text-xs text-slate-400">{categoryPackages.length} options</span>
+                </div>
+
+                {categoryPackages.length === 0 ? (
+                  <div className="text-center py-8 text-slate-400 text-sm">
+                    No packs match your search. Clear the search box to see all options.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {categoryPackages.map((pkg) => {
+                      const isSelected = activePack?.id === pkg.id;
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => setSelectedPackage(pkg)}
+                          className={`relative flex flex-col justify-between text-left rounded-2xl p-3.5 border transition-all cursor-pointer ${
+                            isSelected
+                              ? 'bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 border-amber-400 shadow-[0_0_0_1px_rgba(251,191,36,0.6),0_10px_25px_-8px_rgba(245,158,11,0.35)]'
+                              : 'bg-slate-950/80 border-slate-800 hover:border-amber-500/40'
+                          }`}
+                        >
+                          {pkg.badge && (
+                            <span className="absolute -top-2 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow">
+                              {pkg.badge}
+                            </span>
+                          )}
+                          <div className="flex items-start justify-between gap-2 mb-3">
+                            <span className={`text-sm sm:text-base font-extrabold leading-tight ${isSelected ? 'text-white' : 'text-slate-100'}`}>
+                              {pkg.label}
+                            </span>
+                            {isSelected && (
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                            )}
+                          </div>
+                          <div className="pt-2 border-t border-white/10">
+                            <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Price</p>
+                            <p className="text-sm sm:text-base font-black text-emerald-400 tabular-nums">
+                              {formatNPR(pkg.cashIn, 0)}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Trust Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-white">100% Safe UID</p>
+                    <p className="text-slate-400 mt-0.5">No login or password needed.</p>
+                  </div>
+                </div>
+                <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-2.5">
+                  <Zap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-white">Fast Verification</p>
+                    <p className="text-slate-400 mt-0.5">Sent straight to admin queue.</p>
+                  </div>
+                </div>
+                <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 flex items-start gap-2.5">
+                  <Receipt className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-white">Digital Receipt</p>
+                    <p className="text-slate-400 mt-0.5">Unique SR-xxxx tracking ID.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: Sticky Checkout Panel (Steps 2, 3, 4) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-20">
+              <form
+                onSubmit={(e) => {
+                  if (!selectedPackage && activePack) setSelectedPackage(activePack);
+                  handlePlaceOrder(e);
+                }}
+                className="bg-gradient-to-b from-slate-900 to-[#0d1220] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+              >
+                <div className="p-4 sm:p-5 border-b border-white/10 bg-amber-500/10">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Checkout Summary</p>
+                  <h4 className="text-lg font-black text-white flex items-center justify-between gap-2 mt-0.5">
+                    <span className="truncate">{activePack ? activePack.label : 'Select a pack'}</span>
+                    <span className="text-emerald-400 tabular-nums shrink-0">{formatNPR(totalNPR, 0)}</span>
+                  </h4>
+                </div>
+
+                <div className="p-4 sm:p-5 space-y-5">
+                  {/* Step 2: Account Info */}
+                  <div className="space-y-3">
+                    <h5 className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black flex items-center justify-center">2</span>
+                      Account Information
+                    </h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">Customer Name *</label>
+                        <input
+                          required
+                          type="text"
+                          value={orderForm.customerName}
+                          onChange={(e) => setOrderForm({ ...orderForm, customerName: e.target.value })}
+                          placeholder="Full Name"
+                          className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">Player ID (UID) *</label>
+                        <input
+                          required
+                          type="text"
+                          value={orderForm.playerId}
+                          onChange={(e) => setOrderForm({ ...orderForm, playerId: e.target.value })}
+                          placeholder="e.g. 5123456789"
+                          className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">In-Game Name</label>
+                        <input
+                          type="text"
+                          value={orderForm.ign}
+                          onChange={(e) => setOrderForm({ ...orderForm, ign: e.target.value })}
+                          placeholder="Optional"
+                          className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">WhatsApp / Phone *</label>
+                        <input
+                          required
+                          type="text"
+                          value={orderForm.contact}
+                          onChange={(e) => setOrderForm({ ...orderForm, contact: e.target.value })}
+                          placeholder="98XXXXXXXX"
+                          className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 3: Quantity, Payment & Receipt */}
+                  <div className="space-y-3 pt-4 border-t border-white/10">
+                    <h5 className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black flex items-center justify-center">3</span>
+                      Payment &amp; Receipt
+                    </h5>
+
+                    <div className="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <div>
+                        <p className="text-xs font-semibold text-slate-300">Quantity</p>
+                        <p className="text-[11px] text-slate-500">{activePack ? formatNPR(activePack.cashIn, 0) : '—'} each</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.max(1, (prev.quantity || 1) - 1) }))}
+                          className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center cursor-pointer"
+                        >
+                          −
+                        </button>
+                        <span className="w-8 text-center text-sm font-black text-white tabular-nums">{activeQty}</span>
+                        <button
+                          type="button"
+                          onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.min(99, (prev.quantity || 1) + 1) }))}
+                          className="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black flex items-center justify-center cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {['eSewa', 'Khalti', 'Bank Transfer', 'Cash'].map((method) => (
+                        <button
+                          type="button"
+                          key={method}
+                          onClick={() => setOrderForm({ ...orderForm, paymentMethod: method })}
+                          className={`py-2 px-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                            orderForm.paymentMethod === method
+                              ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                              : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500'
+                          }`}
+                        >
+                          {method}
+                        </button>
+                      ))}
+                    </div>
+
+                    <input
+                      type="text"
+                      value={orderForm.txnNote}
+                      onChange={(e) => setOrderForm({ ...orderForm, txnNote: e.target.value })}
+                      placeholder="Transaction ID / Note (Optional)"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    />
+
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-300 mb-1">Payment Screenshot / Receipt</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleReceiptFileChange}
+                        className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-sky-300 hover:file:bg-slate-700 cursor-pointer"
+                      />
+                      {paymentScreenshot && (
+                        <img src={paymentScreenshot} alt="Receipt preview" className="mt-2 max-h-24 w-auto rounded-lg border border-slate-700 object-contain" />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Step 4: Warning & Submit */}
+                  <div className="pt-4 border-t border-white/10 space-y-3">
+                    <div className="flex items-start gap-2 rounded-xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-[11px] text-amber-200/90">
+                      <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span>Please verify your Player ID (UID). Orders sent to a wrong UID cannot be refunded.</span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={!activePack}
+                      className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 disabled:opacity-50 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/25 transition-all cursor-pointer"
+                    >
+                      Place Order — {formatNPR(totalNPR, 0)}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          {/* Order Status Lookup ("Track Order") */}
           <section
             id="track-order-section"
-            className="mb-10 bg-gradient-to-b from-slate-900/90 to-[#0d1220]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40"
+            className="bg-gradient-to-b from-slate-900/90 to-[#0d1220]/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -1244,122 +1610,11 @@ export default function App() {
               </div>
             )}
           </section>
+        </main>
+        );
+      })()}
 
-          {/* Category Tabs (Dynamic from Games) */}
-          <div className="flex flex-wrap gap-2 sm:gap-3 mb-8">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              const active = storeCategory === cat.name;
-              return (
-                <button
-                  key={cat.name}
-                  onClick={() => setStoreCategory(cat.name)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${
-                    active
-                      ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/20'
-                      : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-amber-500/40 hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {cat.name}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Packages Grid with Product Images */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {packages
-              .filter((p) => p.category === storeCategory)
-              .map((pkg) => (
-                <div
-                  key={pkg.id}
-                  onClick={() => setSelectedPackage(pkg)}
-                  className="group relative flex flex-col justify-between bg-gradient-to-b from-slate-900/95 to-[#0d1220] border border-white/10 hover:border-amber-400/50 rounded-2xl p-3.5 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_-10px_rgba(245,158,11,0.28)] overflow-hidden"
-                >
-                  {pkg.badge && (
-                    <span className="absolute top-5 right-5 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg shadow-amber-500/30">
-                      {pkg.badge}
-                    </span>
-                  )}
-
-                  <div>
-                    <div className="relative w-full h-44 rounded-xl bg-slate-950 border border-white/5 mb-4 overflow-hidden">
-                      {pkg.image ? (
-                        <>
-                          <img
-                            src={pkg.image}
-                            alt={pkg.label}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                            }}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1220]/90 via-transparent to-black/20 pointer-events-none" />
-                        </>
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/10 to-slate-950">
-                          <Gamepad2 className="w-10 h-10 text-amber-400/80" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="px-1.5">
-                      <h3 className="text-lg font-extrabold text-white tracking-tight mb-0.5 group-hover:text-amber-300 transition-colors">
-                        {pkg.label}
-                      </h3>
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-4">
-                        {pkg.category}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mx-1.5 pt-3.5 pb-1 border-t border-white/10 flex items-end justify-between">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Price</p>
-                      <p className="text-lg font-black text-emerald-400 tabular-nums tracking-tight">
-                        {formatNPR(pkg.cashIn, 0)}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black tracking-wide shadow-md shadow-amber-500/20 transition-all cursor-pointer"
-                    >
-                      Order Now
-                    </button>
-                  </div>
-                </div>
-              ))}
-          </div>
-
-          {/* Info Footer */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-bold text-white mb-1">100% Safe &amp; Official</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Only your Player ID (UID) is required. No password needed. Completely safe top-ups.
-                </p>
-              </div>
-            </div>
-            <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-3">
-              <Zap className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-bold text-white mb-1">Fast Verification</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Orders appear instantly in our Admin Ledger and are processed as soon as payment is verified.
-                </p>
-              </div>
-            </div>
-            <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-bold text-white mb-1">Digital Receipt</h4>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Every order receives a unique Order ID for easy WhatsApp support and tracking.
-                </p>
-              </div>
-            </div>
+      div>
           </div>
         </main>
       )}
@@ -2164,136 +2419,6 @@ export default function App() {
             </div>
           )}
         </main>
-      )}
-
-      {/* ==================== ORDER FORM MODAL (CUSTOMER) ==================== */}
-      {selectedPackage && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-          <div className="flex flex-col w-full max-w-lg max-h-[90dvh] bg-slate-900 border border-slate-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
-            <div className="shrink-0 p-4 sm:p-5 bg-gradient-to-r from-amber-500/20 to-slate-900 border-b border-slate-800 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider">Complete Your Order</p>
-                <h3 className="text-xl font-black text-white flex items-center gap-2">
-                  {selectedPackage.label}
-                  <span className="text-emerald-400 text-base font-bold">
-                    ({formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)})
-                  </span>
-                </h3>
-              </div>
-              <button onClick={() => setSelectedPackage(null)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form id="customer-order-form" onSubmit={handlePlaceOrder} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-              <div className="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-4 py-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300">Quantity</label>
-                  <p className="text-[11px] text-slate-500">{formatNPR(selectedPackage.cashIn, 0)} each</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.max(1, (prev.quantity || 1) - 1) }))}
-                    className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-base flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    min="1"
-                    max="99"
-                    value={orderForm.quantity}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value, 10);
-                      setOrderForm((prev) => ({ ...prev, quantity: isNaN(val) ? 1 : Math.min(99, Math.max(1, val)) }));
-                    }}
-                    className="w-12 text-center py-1 bg-slate-900 border border-slate-700 rounded-lg text-sm font-bold text-white focus:outline-none focus:border-amber-500"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.min(99, (prev.quantity || 1) + 1) }))}
-                    className="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Customer Name *</label>
-                  <input required type="text" value={orderForm.customerName} onChange={(e) => setOrderForm({ ...orderForm, customerName: e.target.value })} placeholder="Your Full Name" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Player ID (UID) *</label>
-                  <input required type="text" value={orderForm.playerId} onChange={(e) => setOrderForm({ ...orderForm, playerId: e.target.value })} placeholder="e.g. 5123456789" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">In-Game Name (Optional)</label>
-                  <input type="text" value={orderForm.ign} onChange={(e) => setOrderForm({ ...orderForm, ign: e.target.value })} placeholder="e.g. RudraOP" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Contact / WhatsApp *</label>
-                  <input required type="text" value={orderForm.contact} onChange={(e) => setOrderForm({ ...orderForm, contact: e.target.value })} placeholder="98XXXXXXXX" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Payment Method</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {['eSewa', 'Khalti', 'Bank Transfer', 'Cash'].map((method) => (
-                    <button
-                      type="button"
-                      key={method}
-                      onClick={() => setOrderForm({ ...orderForm, paymentMethod: method })}
-                      className={`py-2 px-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                        orderForm.paymentMethod === method ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500'
-                      }`}
-                    >
-                      {method}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Transaction ID / Note (Optional)</label>
-                <input type="text" value={orderForm.txnNote} onChange={(e) => setOrderForm({ ...orderForm, txnNote: e.target.value })} placeholder="Enter reference code or remarks" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
-              </div>
-
-              <div className="mt-3">
-                <label className="block text-xs font-medium text-slate-300 mb-1">Payment Screenshot / Receipt (for this order)</label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleReceiptFileChange}
-                  className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-sky-300 hover:file:bg-slate-700 cursor-pointer"
-                />
-                {paymentScreenshot && (
-                  <img src={paymentScreenshot} alt="Receipt preview" className="mt-2 max-h-24 w-auto rounded-lg border border-slate-700 object-contain" />
-                )}
-              </div>
-
-            </form>
-
-            <div className="shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-slate-800 bg-slate-900 flex items-center justify-end gap-3">
-              <button type="button" onClick={() => setSelectedPackage(null)} className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer">
-                Cancel
-              </button>
-              <button
-                type="submit"
-                form="customer-order-form"
-                className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
-              >
-                Place Order — {formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)}
-              </button>
-            </div>
-          </div>
-        </div>
       )}
 
       {/* ==================== ORDER CONFIRMATION RECEIPT MODAL ==================== */}
