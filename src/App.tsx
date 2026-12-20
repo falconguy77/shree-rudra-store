@@ -1175,13 +1175,13 @@ export default function App() {
                   className="group relative flex flex-col justify-between bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-5 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10"
                 >
                   {pkg.badge && (
-                    <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/90 text-slate-950 border border-amber-300 shadow">
                       {pkg.badge}
                     </span>
                   )}
 
                   <div>
-                    <div className="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-105 transition-transform">
+                    <div className="w-full h-44 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-[1.02] transition-transform">
                       {pkg.image ? (
                         <img
                           src={pkg.image}
@@ -1192,7 +1192,7 @@ export default function App() {
                           }}
                         />
                       ) : (
-                        <Gamepad2 className="w-6 h-6 text-amber-400" />
+                        <Gamepad2 className="w-10 h-10 text-amber-400" />
                       )}
                     </div>
                     <h3 className="text-xl font-black text-white mb-1">{pkg.label}</h3>
@@ -2397,7 +2397,7 @@ export default function App() {
                   </a>
                 </div>
               ) : (
-                <p className="text   -xs text-slate-500">No screenshot uploaded with this order.</p>
+                <p className="text-xs text-slate-500">No screenshot uploaded with this order.</p>
               )}
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
