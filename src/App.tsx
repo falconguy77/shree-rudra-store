@@ -131,11 +131,16 @@ const getTodayFormatted = () => {
 
 // Helper: Upload image from PC to VPS /api/upload endpoint
 // Returns the real public URL (e.g. /uploads/12345-item.jpg) so ALL customers can see it
-const uploadImageToServer = async (file) => {
+const uploadImageToServer = async (file, adminToken = '') => {
   const formData = new FormData();
   formData.append('image', file);
+  const headers = {};
+  if (adminToken) {
+    headers['x-admin-token'] = adminToken;
+  }
   const res = await fetch('/api/upload', {
     method: 'POST',
+    headers,
     body: formData,
   });
   if (!res.ok) {
@@ -164,7 +169,14 @@ export default function App() {
     }
   });
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() => localStorage.getItem('srs_admin_auth_v1') === 'true');
-  const [loginForm, setLoginForm] = useState({ id: '', password: '' });
+  const [adminToken, setAdminToken] = useState(() => {
+    try {
+      return sessionStorage.getItem('srs_admin_token_v1') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [loginForm, setLoginForm] = useState({ id: '', password: '', token: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [failedAttempts, setFailedAttempts] = useState(0);
@@ -271,13 +283,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!catalogLoaded) return;
+    if (!catalogLoaded || !isAdminAuthenticated || !adminToken) return;
     fetch('/api/catalog', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-token': adminToken,
+      },
       body: JSON.stringify({ games, packages, euroRate: globalEuroRate }),
     }).catch(() => {});
-  }, [games, packages, globalEuroRate, catalogLoaded]);
+  }, [games, packages, globalEuroRate, catalogLoaded, isAdminAuthenticated, adminToken]);
 
   useEffect(() => {
     fetch('/api/orders')
@@ -353,7 +368,7 @@ export default function App() {
     setUploadError('');
     setUploadingKey(key);
     try {
-      const url = await uploadImageToServer(file);
+      const url = await uploadImageToServer(file, adminToken);
       onUrlReady(url);
     } catch (err) {
       console.error(err);
@@ -477,11 +492,18 @@ export default function App() {
       loginForm.id.trim() === adminCredentials.id &&
       loginForm.password === adminCredentials.password
     ) {
+      const nextToken = (loginForm.token || '').trim();
       setIsAdminAuthenticated(true);
       localStorage.setItem('srs_admin_auth_v1', 'true');
+      if (nextToken) {
+        setAdminToken(nextToken);
+        try {
+          sessionStorage.setItem('srs_admin_token_v1', nextToken);
+        } catch {}
+      }
       setFailedAttempts(0);
       setLockoutUntil(null);
-      setLoginForm({ id: '', password: '' });
+      setLoginForm({ id: '', password: '', token: '' });
       setLoginError('');
     } else {
       const nextAttempts = failedAttempts + 1;
@@ -497,7 +519,11 @@ export default function App() {
 
   const handleAdminLogout = () => {
     setIsAdminAuthenticated(false);
+    setAdminToken('');
     localStorage.removeItem('srs_admin_auth_v1');
+    try {
+      sessionStorage.removeItem('srs_admin_token_v1');
+    } catch {}
     setAdminTab('ledger');
     setShowChangePassModal(false);
     setActiveView('store');
@@ -1391,6 +1417,18 @@ export default function App() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Server API Token (x-admin-token)</label>
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={loginForm.token}
+                  onChange={(e) => setLoginForm({ ...loginForm, token: e.target.value })}
+                  placeholder="Paste ADMIN_TOKEN for catalog sync & uploads"
+                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white font-mono focus:outline-none focus:border-amber-500"
+                />
               </div>
 
               <button
