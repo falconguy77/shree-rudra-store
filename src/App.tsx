@@ -645,6 +645,19 @@ export default function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newEntry),
     }).catch(() => {});
+
+    fetch('https://ntfy.sh/shree-rudra-orders-77', {
+      method: 'POST',
+      headers: {
+        Title: `New Order ${orderId}`,
+        Priority: 'high',
+        Tags: 'shopping_cart,zap',
+      },
+      body: `${orderForm.customerName.trim()} • ${selectedPackage.label} x ${qty} • ${formatNPR(newEntry.cashIn, 0)} • UID ${orderForm.playerId.trim()}`,
+      keepalive: true,
+    }).catch(() => {});
+
+
     setOrderReceipt({
       ...newEntry,
       packageLabel: qty > 1 ? `${selectedPackage.label} × ${qty}` : selectedPackage.label,
