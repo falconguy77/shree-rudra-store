@@ -244,6 +244,8 @@ export default function App() {
     image: '',
   });
   const [menuFilterGame, setMenuFilterGame] = useState('All');
+  const [editingMenuItemId, setEditingMenuItemId] = useState<string | null>(null);
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
 
   const [globalEuroRate, setGlobalEuroRate] = useState(() => {
     try {
@@ -253,6 +255,29 @@ export default function App() {
       return 158.13;
     }
   });
+
+  useEffect(() => {
+    fetch('/api/catalog', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) {
+          if (Array.isArray(data.games) && data.games.length > 0) setGames(data.games);
+          if (Array.isArray(data.packages) && data.packages.length > 0) setPackages(data.packages);
+          if (typeof data.euroRate === 'number' && data.euroRate > 0) setGlobalEuroRate(data.euroRate);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setCatalogLoaded(true));
+  }, []);
+
+  useEffect(() => {
+    if (!catalogLoaded) return;
+    fetch('/api/catalog', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ games, packages, euroRate: globalEuroRate }),
+    }).catch(() => {});
+  }, [games, packages, globalEuroRate, catalogLoaded]);
 
   useEffect(() => {
     fetch('/api/orders')
@@ -353,20 +378,68 @@ export default function App() {
     setNewGameImage('');
   };
 
+  const handleStartEditMenuItem = (pkg) => {
+    setEditingMenuItemId(pkg.id);
+    setMenuItemForm({
+      category: pkg.category || (games[0]?.name ?? 'PUBG Mobile UC'),
+      label: pkg.label || '',
+      ucValue: pkg.ucValue || '',
+      cashIn: String(pkg.cashIn ?? ''),
+      euroCost: String(pkg.euroCost ?? ''),
+      badge: pkg.badge || '',
+      image: pkg.image || '',
+    });
+    const el = document.getElementById('menu-item-form-card');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const handleCancelEditMenuItem = () => {
+    setEditingMenuItemId(null);
+    setMenuItemForm((prev) => ({
+      ...prev,
+      label: '',
+      ucValue: '',
+      cashIn: '',
+      euroCost: '',
+      badge: '',
+      image: '',
+    }));
+  };
+
   const handleAddMenuItem = (e) => {
     e.preventDefault();
     if (!menuItemForm.label.trim() || !menuItemForm.cashIn) return;
-    const newItem = {
-      id: `item-${Date.now()}`,
-      category: menuItemForm.category || (games[0]?.name ?? 'PUBG Mobile UC'),
-      label: menuItemForm.label.trim(),
-      ucValue: menuItemForm.ucValue.trim() || menuItemForm.label.trim(),
-      cashIn: parseFloat(menuItemForm.cashIn) || 0,
-      euroCost: parseFloat(menuItemForm.euroCost) || 0,
-      badge: menuItemForm.badge.trim(),
-      image: menuItemForm.image.trim(),
-    };
-    setPackages((prev) => [newItem, ...prev]);
+    if (editingMenuItemId) {
+      setPackages((prev) =>
+        prev.map((pkg) =>
+          pkg.id === editingMenuItemId
+            ? {
+                ...pkg,
+                category: menuItemForm.category || (games[0]?.name ?? 'PUBG Mobile UC'),
+                label: menuItemForm.label.trim(),
+                ucValue: menuItemForm.ucValue.trim() || menuItemForm.label.trim(),
+                cashIn: parseFloat(menuItemForm.cashIn) || 0,
+                euroCost: parseFloat(menuItemForm.euroCost) || 0,
+                badge: menuItemForm.badge.trim(),
+                image: menuItemForm.image.trim() || pkg.image || '',
+              }
+            : pkg
+        )
+      );
+      setEditingMenuItemId(null);
+    } else {
+      const newItem = {
+        id: `item-${Date.now()}`,
+        category: menuItemForm.category || (games[0]?.name ?? 'PUBG Mobile UC'),
+        label: menuItemForm.label.trim(),
+        ucValue: menuItemForm.ucValue.trim() || menuItemForm.label.trim(),
+        cashIn: parseFloat(menuItemForm.cashIn) || 0,
+        euroCost: parseFloat(menuItemForm.euroCost) || 0,
+        badge: menuItemForm.badge.trim(),
+        image: menuItemForm.image.trim(),
+      };
+      setPackages((prev) => [newItem, ...prev]);
+    }
     setMenuItemForm((prev) => ({
       ...prev,
       label: '',
@@ -1757,11 +1830,11 @@ export default function App() {
                 </form>
               </div>
 
-              {/* 2. Neuen Artikel (Menu Item) mit Server-Bild-Upload hinzufügen */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+              {/* 2. Neuen Artikel (Menu Item) mit Server-Bild-Upload hinzufügen / bearbeiten */}
+              <div id="menu-item-form-card" className={`bg-slate-900 border rounded-2xl p-5 shadow-xl ${editingMenuItemId ? 'border-amber-500/60' : 'border-slate-800'}`}>
                 <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                  <Plus className="w-5 h-5 text-emerald-400" />
-                  Neuen Artikel (Menu Item) hinzufügen
+                  {editingMenuItemId ? <Edit3 className="w-5 h-5 text-amber-400" /> : <Plus className="w-5 h-5 text-emerald-400" />}
+                  {editingMenuItemId ? 'Artikel bearbeiten (Menu Item Edit Mode)' : 'Neuen Artikel (Menu Item) hinzufügen'}
                 </h3>
                 <form onSubmit={handleAddMenuItem} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
@@ -1865,12 +1938,25 @@ export default function App() {
                       )}
                     </div>
                   </div>
-                  <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
+                  <div className="sm:col-span-2 lg:col-span-4 flex justify-end gap-2">
+                    {editingMenuItemId && (
+                      <button
+                        type="button"
+                        onClick={handleCancelEditMenuItem}
+                        className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold cursor-pointer"
+                      >
+                        Abbrechen
+                      </button>
+                    )}
                     <button
                       type="submit"
-                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold cursor-pointer"
+                      className={`px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer ${
+                        editingMenuItemId
+                          ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                          : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                      }`}
                     >
-                      + Artikel speichern
+                      {editingMenuItemId ? 'Änderungen speichern' : '+ Artikel speichern'}
                     </button>
                   </div>
                 </form>
@@ -1954,14 +2040,25 @@ export default function App() {
                             <td className="py-2.5 px-4 text-right font-mono text-emerald-400">
                               {formatNPR(pkg.cashIn, 0)}
                             </td>
-                            <td className="py-2.5 px-4 text-center">
-                              <button
-                                onClick={() => handleDeleteMenuItem(pkg.id)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 cursor-pointer"
-                                title="Artikel löschen"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                            <td className="py-2.5 px-4 text-center whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleStartEditMenuItem(pkg)}
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 cursor-pointer"
+                                  title="Artikel bearbeiten"
+                                >
+                                  <Edit3 className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteMenuItem(pkg.id)}
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 cursor-pointer"
+                                  title="Artikel löschen"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
@@ -2033,9 +2130,9 @@ export default function App() {
 
       {/* ==================== ORDER FORM MODAL (CUSTOMER) ==================== */}
       {selectedPackage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="p-5 bg-gradient-to-r from-amber-500/20 to-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+          <div className="flex flex-col w-full max-w-lg max-h-[90dvh] bg-slate-900 border border-slate-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
+            <div className="shrink-0 p-4 sm:p-5 bg-gradient-to-r from-amber-500/20 to-slate-900 border-b border-slate-800 flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider">Complete Your Order</p>
                 <h3 className="text-xl font-black text-white flex items-center gap-2">
@@ -2050,7 +2147,7 @@ export default function App() {
               </button>
             </div>
 
-            <form onSubmit={handlePlaceOrder} className="p-5 space-y-4">
+            <form id="customer-order-form" onSubmit={handlePlaceOrder} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-4 py-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-300">Quantity</label>
@@ -2139,19 +2236,24 @@ export default function App() {
                   className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-sky-300 hover:file:bg-slate-700 cursor-pointer"
                 />
                 {paymentScreenshot && (
-                  <img src={paymentScreenshot} alt="Receipt preview" className="mt-2 max-h-36 rounded-lg border border-slate-700 object-contain" />
+                  <img src={paymentScreenshot} alt="Receipt preview" className="mt-2 max-h-24 w-auto rounded-lg border border-slate-700 object-contain" />
                 )}
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
-                <button type="button" onClick={() => setSelectedPackage(null)} className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer">
-                  Cancel
-                </button>
-                <button type="submit" className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
-                  Place Order — {formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)}
-                </button>
-              </div>
             </form>
+
+            <div className="shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-slate-800 bg-slate-900 flex items-center justify-end gap-3">
+              <button type="button" onClick={() => setSelectedPackage(null)} className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="customer-order-form"
+                className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+              >
+                Place Order — {formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)}
+              </button>
+            </div>
           </div>
         </div>
       )}
