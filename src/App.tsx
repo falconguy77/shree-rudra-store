@@ -56,33 +56,39 @@ const formatEuro = (num) => {
   );
 };
 
-// Default Packages (Editable in Admin -> Packages & Costs)
+// Default Games (Editable in Admin -> Menu Items)
+const DEFAULT_GAMES = [
+  { id: 'pubg-uc', name: 'PUBG Mobile UC', image: '/images/products/pubg-uc.jpg' },
+  { id: 'prime-rp', name: 'Prime & Royale Pass', image: '/images/products/royale-pass.jpg' },
+  { id: 'other-games', name: 'Other In-Game Purchases', image: '/images/products/other-games.jpg' },
+];
+
+// Default Packages (Editable in Admin -> Menu Items & Packages & Costs)
 const DEFAULT_PACKAGES = [
-  // PUBG Mobile UC (matches spreadsheet)
-  { id: 'uc-180', category: 'PUBG Mobile UC', label: '180 UC', ucValue: '180', cashIn: 460, euroCost: 2.55, badge: 'Starter' },
-  { id: 'uc-300', category: 'PUBG Mobile UC', label: '300 UC', ucValue: '300', cashIn: 780, euroCost: 4.15, badge: '' },
-  { id: 'uc-325', category: 'PUBG Mobile UC', label: '325 UC', ucValue: '325', cashIn: 820, euroCost: 4.40, badge: '' },
-  { id: 'uc-600', category: 'PUBG Mobile UC', label: '600 UC', ucValue: '600', cashIn: 1550, euroCost: 8.25, badge: 'Popular' },
-  { id: 'uc-720', category: 'PUBG Mobile UC', label: '720 UC', ucValue: '720', cashIn: 1710, euroCost: 9.25, badge: '' },
-  { id: 'uc-1800', category: 'PUBG Mobile UC', label: '1,800 UC', ucValue: '1800', cashIn: 3900, euroCost: 20.86, badge: 'Best Value' },
-  { id: 'uc-3850', category: 'PUBG Mobile UC', label: '3,850 UC', ucValue: '3850', cashIn: 7600, euroCost: 42.10, badge: 'Hot' },
-  { id: 'uc-8100', category: 'PUBG Mobile UC', label: '8,100 UC', ucValue: '8100', cashIn: 15200, euroCost: 83.48, badge: 'Max Pack' },
+  // PUBG Mobile UC
+  { id: 'uc-180', category: 'PUBG Mobile UC', label: '180 UC', ucValue: '180', cashIn: 460, euroCost: 2.55, badge: 'Starter', image: '' },
+  { id: 'uc-300', category: 'PUBG Mobile UC', label: '300 UC', ucValue: '300', cashIn: 780, euroCost: 4.15, badge: '', image: '' },
+  { id: 'uc-325', category: 'PUBG Mobile UC', label: '325 UC', ucValue: '325', cashIn: 820, euroCost: 4.40, badge: '', image: '' },
+  { id: 'uc-600', category: 'PUBG Mobile UC', label: '600 UC', ucValue: '600', cashIn: 1550, euroCost: 8.25, badge: 'Popular', image: '' },
+  { id: 'uc-720', category: 'PUBG Mobile UC', label: '720 UC', ucValue: '720', cashIn: 1710, euroCost: 9.25, badge: '', image: '' },
+  { id: 'uc-1800', category: 'PUBG Mobile UC', label: '1,800 UC', ucValue: '1800', cashIn: 3900, euroCost: 20.86, badge: 'Best Value', image: '' },
+  { id: 'uc-3850', category: 'PUBG Mobile UC', label: '3,850 UC', ucValue: '3850', cashIn: 7600, euroCost: 42.10, badge: 'Hot', image: '' },
+  { id: 'uc-8100', category: 'PUBG Mobile UC', label: '8,100 UC', ucValue: '8100', cashIn: 15200, euroCost: 83.48, badge: 'Max Pack', image: '' },
 
   // Prime & Royale Pass
-  { id: 'pass-prime', category: 'Prime & Royale Pass', label: 'Prime (1 Month)', ucValue: 'Prime', cashIn: 180, euroCost: 0.99, badge: 'Monthly' },
-  { id: 'pass-prime-plus', category: 'Prime & Royale Pass', label: 'Prime Plus (1 Month)', ucValue: 'Prime+', cashIn: 1650, euroCost: 8.99, badge: 'VIP' },
-  { id: 'pass-rp-lv1', category: 'Prime & Royale Pass', label: 'Royale Pass (Lv 1-50)', ucValue: 'RP 50', cashIn: 850, euroCost: 4.60, badge: 'Season' },
-  { id: 'pass-rp-elite', category: 'Prime & Royale Pass', label: 'Elite Pass Plus (Lv 1-100)', ucValue: 'RP 100+', cashIn: 2450, euroCost: 13.50, badge: 'Popular' },
+  { id: 'pass-prime', category: 'Prime & Royale Pass', label: 'Prime (1 Month)', ucValue: 'Prime', cashIn: 180, euroCost: 0.99, badge: 'Monthly', image: '' },
+  { id: 'pass-prime-plus', category: 'Prime & Royale Pass', label: 'Prime Plus (1 Month)', ucValue: 'Prime+', cashIn: 1650, euroCost: 8.99, badge: 'VIP', image: '' },
+  { id: 'pass-rp-lv1', category: 'Prime & Royale Pass', label: 'Royale Pass (Lv 1-50)', ucValue: 'RP 50', cashIn: 850, euroCost: 4.60, badge: 'Season', image: '' },
+  { id: 'pass-rp-elite', category: 'Prime & Royale Pass', label: 'Elite Pass Plus (Lv 1-100)', ucValue: 'RP 100+', cashIn: 2450, euroCost: 13.50, badge: 'Popular', image: '' },
 
   // Other In-Game Purchases
-  { id: 'ff-310', category: 'Other In-Game Purchases', label: 'Free Fire 310 Diamonds', ucValue: 'FF 310', cashIn: 480, euroCost: 2.50, badge: 'FF' },
-  { id: 'ff-520', category: 'Other In-Game Purchases', label: 'Free Fire 520 Diamonds', ucValue: 'FF 520', cashIn: 790, euroCost: 4.10, badge: 'FF' },
-  { id: 'ml-344', category: 'Other In-Game Purchases', label: 'MLBB 344 Diamonds', ucValue: 'ML 344', cashIn: 950, euroCost: 5.10, badge: 'MLBB' },
-  { id: 'codm-420', category: 'Other In-Game Purchases', label: 'CODM 420 CP', ucValue: 'COD 420', cashIn: 880, euroCost: 4.70, badge: 'CODM' },
+  { id: 'ff-310', category: 'Other In-Game Purchases', label: 'Free Fire 310 Diamonds', ucValue: 'FF 310', cashIn: 480, euroCost: 2.50, badge: 'FF', image: '' },
+  { id: 'ff-520', category: 'Other In-Game Purchases', label: 'Free Fire 520 Diamonds', ucValue: 'FF 520', cashIn: 790, euroCost: 4.10, badge: 'FF', image: '' },
+  { id: 'ml-344', category: 'Other In-Game Purchases', label: 'MLBB 344 Diamonds', ucValue: 'ML 344', cashIn: 950, euroCost: 5.10, badge: 'MLBB', image: '' },
+  { id: 'codm-420', category: 'Other In-Game Purchases', label: 'CODM 420 CP', ucValue: 'COD 420', cashIn: 880, euroCost: 4.70, badge: 'CODM', image: '' },
 ];
 
 // Exact Historical Entries from SHREE RUDRA STORE Spreadsheet (01.12.2026 - 20.12.2026)
-// Totals match: Cash In = 84.760,00 NPR | Euro = 459,58 € | Investment = 72.952,39 NPR | Profit = 11.807,6 NPR
 const INITIAL_LEDGER = [
   { id: 'SR-1001', date: '01.12.2026', customerName: 'Walk-in Customer', playerId: '', uc: '600', cashIn: 1550, euroRate: 160.95, euro: 8.25, status: 'Completed', paymentMethod: 'eSewa', note: '' },
   { id: 'SR-1002', date: '01.12.2026', customerName: 'Walk-in Customer', playerId: '', uc: '600', cashIn: 1550, euroRate: 161.53, euro: 8.25, status: 'Completed', paymentMethod: 'Cash', note: '' },
@@ -125,7 +131,7 @@ const getTodayFormatted = () => {
 export default function App() {
   // Active Top View: 'store' | 'admin'
   const [activeView, setActiveView] = useState('store');
-  // Admin Sub-tab: 'ledger' | 'packages'
+  // Admin Sub-tab: 'ledger' | 'menu' | 'packages'
   const [adminTab, setAdminTab] = useState('ledger');
 
   // Admin Authentication State
@@ -145,7 +151,6 @@ export default function App() {
   const [lockoutUntil, setLockoutUntil] = useState(null);
   const [showChangePassModal, setShowChangePassModal] = useState(false);
   const [detailOrder, setDetailOrder] = useState<any>(null);
-  const [confirmDeleteOrder, setConfirmDeleteOrder] = useState<any>(null);
   const [paymentScreenshot, setPaymentScreenshot] = useState<string>('');
   const handleReceiptFileChange = (e: any) => {
     const file = e?.target?.files?.[0];
@@ -194,6 +199,30 @@ export default function App() {
     }
   });
 
+  // Games State (expandable in Admin -> Menu Items)
+  const [games, setGames] = useState(() => {
+    try {
+      const saved = localStorage.getItem('srs_games_v1');
+      return saved ? JSON.parse(saved) : DEFAULT_GAMES;
+    } catch {
+      return DEFAULT_GAMES;
+    }
+  });
+
+  // Forms for Menu Items Tab
+  const [newGameName, setNewGameName] = useState('');
+  const [newGameImage, setNewGameImage] = useState('');
+  const [menuItemForm, setMenuItemForm] = useState({
+    category: 'PUBG Mobile UC',
+    label: '',
+    ucValue: '',
+    cashIn: '',
+    euroCost: '',
+    badge: '',
+    image: '',
+  });
+  const [menuFilterGame, setMenuFilterGame] = useState('All');
+
   const [globalEuroRate, setGlobalEuroRate] = useState(() => {
     try {
       const saved = localStorage.getItem('srs_euro_rate_v1');
@@ -202,7 +231,6 @@ export default function App() {
       return 158.13;
     }
   });
-
 
   useEffect(() => {
     fetch('/api/orders')
@@ -214,7 +242,6 @@ export default function App() {
       })
       .catch(() => {});
   }, []);
-
 
   useEffect(() => {
     fetch('/api/settings')
@@ -251,6 +278,14 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem('srs_games_v1', JSON.stringify(games));
+    } catch (e) {
+      console.error('Failed to save games', e);
+    }
+  }, [games]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem('srs_euro_rate_v1', String(globalEuroRate));
     } catch (e) {
       console.error('Failed to save euro rate', e);
@@ -264,6 +299,55 @@ export default function App() {
       console.error('Failed to save admin credentials', e);
     }
   }, [adminCredentials]);
+
+  // Menu Items & Games Handlers
+  const handleAddGame = (e) => {
+    e.preventDefault();
+    const name = newGameName.trim();
+    if (!name) return;
+    if (games.some((g) => g.name.toLowerCase() === name.toLowerCase())) return;
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    setGames((prev) => [...prev, { id, name, image: newGameImage.trim() }]);
+    setMenuItemForm((prev) => ({ ...prev, category: name }));
+    setNewGameName('');
+    setNewGameImage('');
+  };
+
+  const handleAddMenuItem = (e) => {
+    e.preventDefault();
+    if (!menuItemForm.label.trim() || !menuItemForm.cashIn) return;
+    const newItem = {
+      id: `item-${Date.now()}`,
+      category: menuItemForm.category || (games[0]?.name ?? 'PUBG Mobile UC'),
+      label: menuItemForm.label.trim(),
+      ucValue: menuItemForm.ucValue.trim() || menuItemForm.label.trim(),
+      cashIn: parseFloat(menuItemForm.cashIn) || 0,
+      euroCost: parseFloat(menuItemForm.euroCost) || 0,
+      badge: menuItemForm.badge.trim(),
+      image: menuItemForm.image.trim(),
+    };
+    setPackages((prev) => [newItem, ...prev]);
+    setMenuItemForm((prev) => ({
+      ...prev,
+      label: '',
+      ucValue: '',
+      cashIn: '',
+      euroCost: '',
+      badge: '',
+      image: '',
+    }));
+  };
+
+  const handleDeleteMenuItem = (id) => {
+    if (!window.confirm('Diesen Artikel wirklich löschen?')) return;
+    setPackages((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  const updatePackageText = (id, field, value) => {
+    setPackages((prev) =>
+      prev.map((pkg) => (pkg.id === id ? { ...pkg, [field]: value } : pkg))
+    );
+  };
 
   // Handle Admin Login with Lockout Protection
   const handleAdminLogin = (e) => {
@@ -281,7 +365,7 @@ export default function App() {
       loginForm.password === adminCredentials.password
     ) {
       setIsAdminAuthenticated(true);
-        localStorage.setItem('srs_admin_auth_v1', 'true');
+      localStorage.setItem('srs_admin_auth_v1', 'true');
       setFailedAttempts(0);
       setLockoutUntil(null);
       setLoginForm({ id: '', password: '' });
@@ -290,7 +374,7 @@ export default function App() {
       const nextAttempts = failedAttempts + 1;
       setFailedAttempts(nextAttempts);
       if (nextAttempts >= 5) {
-        setLockoutUntil(Date.now() + 30000); // 30s lockout
+        setLockoutUntil(Date.now() + 30000);
         setLoginError('5 failed attempts. Admin login locked for 30 seconds.');
       } else {
         setLoginError(`Invalid Login ID or Password. (${5 - nextAttempts} attempts left)`);
@@ -306,42 +390,23 @@ export default function App() {
     setActiveView('store');
   };
 
-  
-const buildOrderWhatsAppUrl = (order: any, rawPhone?: string) => {
-  const digits = String(rawPhone || '').replace(/\D/g, '');
-  if (!digits) return '';
-  const text = [
-    `Order: ${order.id || '-'}`,
-    `Date: ${order.date || '-'}`,
-    `Customer: ${order.customerName || '-'}`,
-    `Player ID: ${order.playerId || '-'}`,
-    `Package: ${order.ucDisplay || order.packageName || '-'}`,
-    `Amount: ${order.euro ? `${order.euro} EUR` : '-'} / ${order.cashIn || 0}`,
-    `Payment: ${order.paymentMethod || '-'}`,
-    `Status: ${order.status || (order.completed ? 'Completed' : 'Pending')}`,
-    order.note ? `Note: ${order.note}` : '',
-  ].filter(Boolean).join('\n');
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-};
+  const toggleOrderDone = async (row: any) => {
+    const isDone = row.status === 'Completed' || Boolean(row.completed);
+    const nextDone = !isDone;
+    const nextStatus = nextDone ? 'Completed' : 'Pending';
+    setLedger((prev: any[]) =>
+      prev.map((item: any) =>
+        item.id === row.id ? { ...item, completed: nextDone, status: nextStatus } : item
+      )
+    );
+    await fetch(`/api/orders/${encodeURIComponent(row.id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ completed: nextDone, status: nextStatus }),
+    }).catch(() => {});
+  };
 
-const toggleOrderDone = async (row: any) => {
-  const isDone = row.status === 'Completed' || Boolean(row.completed);
-  const nextDone = !isDone;
-  const nextStatus = nextDone ? 'Completed' : 'Pending';
-  setLedger((prev: any[]) =>
-    prev.map((item: any) =>
-      item.id === row.id ? { ...item, completed: nextDone, status: nextStatus } : item
-    )
-  );
-if (!window.confirm('Do you really want to delete this transaction?')) return;
-  await fetch(`/api/orders/${encodeURIComponent(row.id)}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ completed: nextDone, status: nextStatus }),
-  }).catch(() => {});
-};
-
-/* AUTO_ORDER_NOTIFY_EFFECT */
+  /* AUTO_ORDER_NOTIFY_EFFECT */
   useEffect(() => {
     if (typeof window === 'undefined' || !isAdminAuthenticated) return;
     let cancelled = false;
@@ -359,21 +424,21 @@ if (!window.confirm('Do you really want to delete this transaction?')) return;
           setLedger(orders);
           if ('Notification' in window && Notification.permission === 'granted') {
             try {
-            const Ctx = (window as any).AudioContext || (window as any).webkitAudioContext;
-            if (Ctx) {
-              const ctx = new Ctx();
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(880, ctx.currentTime);
-              gain.gain.setValueAtTime(0.3, ctx.currentTime);
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start();
-              osc.stop(ctx.currentTime + 0.35);
-            }
-          } catch {}
-          new Notification('New Order: ' + fresh[0].id, {
+              const Ctx = (window as any).AudioContext || (window as any).webkitAudioContext;
+              if (Ctx) {
+                const ctx = new Ctx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+              }
+            } catch {}
+            new Notification('New Order: ' + fresh[0].id, {
               body: `${fresh[0].customerName || 'Customer'} — ${fresh[0].euro || 0} EUR`,
             });
           }
@@ -392,7 +457,7 @@ if (!window.confirm('Do you really want to delete this transaction?')) return;
     };
   }, [isAdminAuthenticated]);
 
-const handleChangeCredentials = (e) => {
+  const handleChangeCredentials = (e) => {
     e.preventDefault();
     setChangePassMsg({ type: '', text: '' });
 
@@ -476,7 +541,7 @@ const handleChangeCredentials = (e) => {
     });
   }, [ledger, statusFilter, searchQuery]);
 
-  // Live KPI Totals (calculated over filtered ledger, or all if no filter)
+  // Live KPI Totals
   const totals = useMemo(() => {
     return filteredLedger.reduce(
       (acc, row) => {
@@ -528,7 +593,9 @@ const handleChangeCredentials = (e) => {
       status: 'Pending',
       paymentMethod: orderForm.paymentMethod,
       note: orderForm.txnNote.trim(),
-    paymentScreenshot: paymentScreenshot || null,
+      paymentScreenshot: paymentScreenshot || null,
+      itemImage: selectedPackage.image || '',
+      category: selectedPackage.category || storeCategory,
     };
 
     setLedger((prev) => [newEntry, ...prev]);
@@ -542,6 +609,7 @@ const handleChangeCredentials = (e) => {
       packageLabel: qty > 1 ? `${selectedPackage.label} × ${qty}` : selectedPackage.label,
     });
     setSelectedPackage(null);
+    setPaymentScreenshot('');
     setOrderForm({
       customerName: '',
       playerId: '',
@@ -553,14 +621,12 @@ const handleChangeCredentials = (e) => {
     });
   };
 
-  // Update Order Status directly from Admin Dropdown
   const updateOrderStatus = (id, newStatus) => {
     setLedger((prev) =>
       prev.map((row) => (row.id === id ? { ...row, status: newStatus } : row))
     );
   };
 
-  // Lookup Orders by Order ID, Player ID, or WhatsApp/Contact (No Login Needed)
   const runTrackOrder = (rawQuery) => {
     const q = (rawQuery ?? trackQuery).toLowerCase().trim();
     if (!q) {
@@ -583,7 +649,6 @@ const handleChangeCredentials = (e) => {
     runTrackOrder(trackQuery);
   };
 
-  // Keep tracked results synced in real-time if Admin updates status
   useEffect(() => {
     if (hasSearchedTrack && trackQuery.trim()) {
       runTrackOrder(trackQuery);
@@ -652,74 +717,54 @@ const handleChangeCredentials = (e) => {
   };
 
   const handleDeleteEntry = async (id: string | number) => {
-  const targetId = String(id);
-  const ok = window.confirm(`Order #${targetId} permanently delete?`);
-  if (!ok) return;
-  const previous = ledger;
-  setLedger((prev: any[]) => prev.filter((row: any) => String(row.id) !== targetId));
-  try {
-    const res = await fetch(`/api/orders/${encodeURIComponent(targetId)}`, {
-      method: 'DELETE',
-      credentials: 'include',
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+    const targetId = String(id);
+    const ok = window.confirm(`Order #${targetId} permanently delete?`);
+    if (!ok) return;
+    const previous = ledger;
+    setLedger((prev: any[]) => prev.filter((row: any) => String(row.id) !== targetId));
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(targetId)}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      setDetailOrder((cur: any) => (cur && String(cur.id) === targetId ? null : cur));
+    } catch (err) {
+      console.error('Delete failed:', err);
+      setLedger(previous);
+      alert('Could not delete order from server. Please check admin login and try again.');
     }
-    setDetailOrder((cur: any) => (cur && String(cur.id) === targetId ? null : cur));
-  } catch (err) {
-    console.error('Delete failed:', err);
-    setLedger(previous);
-    alert('Could not delete order from server. Please check admin login and try again.');
-  }
-};
-const openBuyerWhatsAppConfirm = (row: any) => {
-  const rawPhone = String(row.phone || row.whatsapp || row.customerPhone || '').replace(/[^\d]/g, '');
-  const lines = [
-    `Namaste ${row.customerName || 'Customer'},`,
-    `Your order at *SHREE RUDRA STORE* is confirmed!`,
-    ``,
-    `• Order ID: ${row.id || '-'}`,
-    `• Package: ${row.ucDisplay || row.uc || row.packageName || '-'}`,
-    row.playerId ? `• Player ID: ${row.playerId}` : '',
-    `• Amount: ${row.cashIn ?? 0} NPR (${row.paymentMethod || 'N/A'})`,
-    `• Status: ${row.status || (row.completed ? 'Completed' : 'Pending')}`,
-    ``,
-    `Thank you for ordering with us!`,
-  ].filter(Boolean);
-  const text = encodeURIComponent(lines.join('\n'));
-  const url = rawPhone
-    ? `https://wa.me/${rawPhone}?text=${text}`
-    : `https://wa.me/?text=${text}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
-};
+  };
 
-const normalizeWhatsAppPhone = (raw: unknown, defaultCountryCode = '977'): string => {
-  const str = String(raw || '').trim();
-  const hasExplicitCountry = str.startsWith('+') || str.startsWith('00');
-  let digits = str.replace(/[^\d]/g, '');
-  if (digits.startsWith('00')) digits = digits.slice(2);
-  if (!hasExplicitCountry && digits.length === 10 && (digits.startsWith('98') || digits.startsWith('97'))) {
-    digits = defaultCountryCode + digits;
-  }
-  return digits;
-};
+  const normalizeWhatsAppPhone = (raw: unknown, defaultCountryCode = '977'): string => {
+    const str = String(raw || '').trim();
+    const hasExplicitCountry = str.startsWith('+') || str.startsWith('00');
+    let digits = str.replace(/[^\d]/g, '');
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    if (!hasExplicitCountry && digits.length === 10 && (digits.startsWith('98') || digits.startsWith('97'))) {
+      digits = defaultCountryCode + digits;
+    }
+    return digits;
+  };
 
-const openBuyerCompletedWhatsApp = (row: any) => {
-  const phone = normalizeWhatsAppPhone(row?.phone || row?.whatsapp || row?.customerPhone);
-  const lines = [
-    `Namaste ${row?.customerName || 'Customer'},`,
-    `We have completed your order (${row?.ucDisplay || row?.uc || row?.packageName || 'your item'}) — Order #${row?.id || '-'}.`,
-    row?.playerId ? `Player ID: ${row.playerId}` : '',
-    `Amount: ${row?.cashIn ?? 0} NPR (${row?.paymentMethod || 'N/A'})`,
-    ``,
-    `Please check your account and enjoy! Thank you for shopping with *SHREE RUDRA STORE*.`,
-  ].filter(Boolean);
-  const text = encodeURIComponent(lines.join('\n'));
-  const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
-};
+  const openBuyerCompletedWhatsApp = (row: any) => {
+    const phone = normalizeWhatsAppPhone(row?.phone || row?.whatsapp || row?.customerPhone || row?.contact);
+    const lines = [
+      `Namaste ${row?.customerName || 'Customer'},`,
+      `We have completed your order (${row?.ucDisplay || row?.uc || row?.packageName || 'your item'}) — Order #${row?.id || '-'}.`,
+      row?.playerId ? `Player ID: ${row.playerId}` : '',
+      `Amount: ${row?.cashIn ?? 0} NPR (${row?.paymentMethod || 'N/A'})`,
+      ``,
+      `Please check your account and enjoy! Thank you for shopping with *SHREE RUDRA STORE*.`,
+    ].filter(Boolean);
+    const text = encodeURIComponent(lines.join('\n'));
+    const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
-const handleExportCSV = () => {
+  const handleExportCSV = () => {
     const headers = [
       'Order ID',
       'Date',
@@ -779,7 +824,6 @@ const handleExportCSV = () => {
     URL.revokeObjectURL(url);
   };
 
-  // Update package price/cost in Admin
   const updatePackageField = (id, field, value) => {
     setPackages((prev) =>
       prev.map((pkg) => (pkg.id === id ? { ...pkg, [field]: parseFloat(value) || 0 } : pkg))
@@ -799,11 +843,15 @@ const handleExportCSV = () => {
     setTimeout(() => setCopiedId(false), 2000);
   };
 
-  const categories = [
-    { name: 'PUBG Mobile UC', icon: Gamepad2 },
-    { name: 'Prime & Royale Pass', icon: Crown },
-    { name: 'Other In-Game Purchases', icon: Flame },
-  ];
+  const categories = useMemo(
+    () =>
+      games.map((g, idx) => ({
+        name: g.name,
+        image: g.image,
+        icon: idx === 0 ? Gamepad2 : idx === 1 ? Crown : Flame,
+      })),
+    [games]
+  );
 
   const statusBadgeClass = (status) => {
     switch (status) {
@@ -825,27 +873,20 @@ const handleExportCSV = () => {
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0B0F19]/90 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
               <Zap className="w-5 h-5 text-slate-950 fill-slate-950" />
             </div>
-<div className="truncate">
-                                <h1 className="text-sm sm:text-base font-black tracking-wide text-white leading-tight truncate">
-                                  SHREE RUDRA STORE
-                                </h1>
-                                <p className="text-[11px] font-medium text-amber-400 tracking-wider uppercase truncate">
-                                  Digital Service Business
-                                </p>
-                              </div>
-<div className="truncate">
+            <div className="truncate">
               <h1 className="text-sm sm:text-base font-black tracking-wide text-white leading-tight truncate">
+                SHREE RUDRA STORE
               </h1>
-              
+              <p className="text-[11px] font-medium text-amber-400 tracking-wider uppercase truncate">
+                Digital Service Business
+              </p>
             </div>
           </div>
 
-          {/* Switcher */}
           <nav className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 shrink-0">
             <button
               onClick={() => setActiveView('store')}
@@ -971,21 +1012,12 @@ const handleExportCSV = () => {
                     const currentStepIdx = steps.indexOf(order.status);
 
                     return (
-                      <div
-                        key={order.id}
-                        className="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5"
-                      >
+                      <div key={order.id} className="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                           <div>
                             <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-base font-black text-amber-400">
-                                {order.id}
-                              </span>
-                              <span
-                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusBadgeClass(
-                                  order.status
-                                )}`}
-                              >
+                              <span className="font-mono text-base font-black text-amber-400">{order.id}</span>
+                              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusBadgeClass(order.status)}`}>
                                 {order.status}
                               </span>
                             </div>
@@ -993,14 +1025,10 @@ const handleExportCSV = () => {
                           </div>
 
                           <div className="text-right">
-                            <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                              Package &amp; Price
-                            </p>
+                            <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Package &amp; Price</p>
                             <p className="text-sm font-bold text-white">
                               {order.uc} {String(order.uc).match(/^\d+$/) ? 'UC' : ''} •{' '}
-                              <span className="text-emerald-400">
-                                {order.cashIn > 0 ? formatNPR(order.cashIn, 0) : 'Custom'}
-                              </span>
+                              <span className="text-emerald-400">{order.cashIn > 0 ? formatNPR(order.cashIn, 0) : 'Custom'}</span>
                             </p>
                           </div>
                         </div>
@@ -1008,25 +1036,18 @@ const handleExportCSV = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-900/70 border border-slate-800/80 rounded-xl p-3 mb-4">
                           <div>
                             <span className="text-slate-400 block">Player ID</span>
-                            <span className="font-mono font-semibold text-white">
-                              {order.playerId || '—'}
-                            </span>
+                            <span className="font-mono font-semibold text-white">{order.playerId || '—'}</span>
                           </div>
                           <div>
                             <span className="text-slate-400 block">In-Game Name</span>
-                            <span className="font-semibold text-white">
-                              {order.ign || '—'}
-                            </span>
+                            <span className="font-semibold text-white">{order.ign || '—'}</span>
                           </div>
                           <div>
                             <span className="text-slate-400 block">Payment Method</span>
-                            <span className="font-semibold text-white">
-                              {order.paymentMethod || '—'}
-                            </span>
+                            <span className="font-semibold text-white">{order.paymentMethod || '—'}</span>
                           </div>
                         </div>
 
-                        {/* Visual Progress Bar */}
                         {isCancelled ? (
                           <div className="flex items-center gap-2 text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
                             <XCircle className="w-4 h-4 shrink-0" />
@@ -1053,24 +1074,12 @@ const handleExportCSV = () => {
                                     >
                                       {idx + 1}
                                     </span>
-                                    <span
-                                      className={`text-xs font-semibold ${
-                                        isCurrent
-                                          ? 'text-white'
-                                          : active
-                                          ? 'text-slate-300'
-                                          : 'text-slate-500'
-                                      }`}
-                                    >
+                                    <span className={`text-xs font-semibold ${isCurrent ? 'text-white' : active ? 'text-slate-300' : 'text-slate-500'}`}>
                                       {step}
                                     </span>
                                   </div>
                                   {idx < steps.length - 1 && (
-                                    <div
-                                      className={`flex-1 h-1 rounded-full ${
-                                        idx < currentStepIdx ? 'bg-amber-500' : 'bg-slate-800'
-                                      }`}
-                                    />
+                                    <div className={`flex-1 h-1 rounded-full ${idx < currentStepIdx ? 'bg-amber-500' : 'bg-slate-800'}`} />
                                   )}
                                 </React.Fragment>
                               );
@@ -1092,7 +1101,8 @@ const handleExportCSV = () => {
               </div>
             )}
           </section>
-          {/* Category Tabs */}
+
+          {/* Category Tabs (Dynamic from Games) */}
           <div className="flex flex-wrap gap-2 sm:gap-3 mb-8">
             {categories.map((cat) => {
               const Icon = cat.icon;
@@ -1114,7 +1124,7 @@ const handleExportCSV = () => {
             })}
           </div>
 
-          {/* Packages Grid */}
+          {/* Packages Grid with Product Images */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {packages
               .filter((p) => p.category === storeCategory)
@@ -1131,8 +1141,19 @@ const handleExportCSV = () => {
                   )}
 
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                      <Gamepad2 className="w-6 h-6 text-amber-400" />
+                    <div className="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-105 transition-transform">
+                      {pkg.image ? (
+                        <img
+                          src={pkg.image}
+                          alt={pkg.label}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <Gamepad2 className="w-6 h-6 text-amber-400" />
+                      )}
                     </div>
                     <h3 className="text-xl font-black text-white mb-1">{pkg.label}</h3>
                     <p className="text-xs text-slate-400 mb-4">{pkg.category}</p>
@@ -1140,12 +1161,8 @@ const handleExportCSV = () => {
 
                   <div className="pt-4 border-t border-slate-800/80 flex items-end justify-between">
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                        Price
-                      </p>
-                      <p className="text-lg font-extrabold text-emerald-400">
-                        {formatNPR(pkg.cashIn, 0)}
-                      </p>
+                      <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Price</p>
+                      <p className="text-lg font-extrabold text-emerald-400">{formatNPR(pkg.cashIn, 0)}</p>
                     </div>
                     <button
                       type="button"
@@ -1191,7 +1208,7 @@ const handleExportCSV = () => {
         </main>
       )}
 
-      {/* ==================== ADMIN PANEL VIEW ==================== */}
+      {/* ==================== ADMIN LOGIN VIEW ==================== */}
       {activeView === 'admin' && !isAdminAuthenticated && (
         <main className="max-w-md mx-auto px-4 py-16 sm:py-24">
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-7 sm:p-8 shadow-2xl">
@@ -1212,9 +1229,7 @@ const handleExportCSV = () => {
 
             <form onSubmit={handleAdminLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Admin Login ID
-                </label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Admin Login ID</label>
                 <input
                   required
                   type="text"
@@ -1227,9 +1242,7 @@ const handleExportCSV = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Password
-                </label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
                 <div className="relative">
                   <input
                     required
@@ -1271,9 +1284,9 @@ const handleExportCSV = () => {
         </main>
       )}
 
+      {/* ==================== ADMIN PANEL VIEW ==================== */}
       {activeView === 'admin' && isAdminAuthenticated && (
         <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          {/* Admin Header & Sub-tabs */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-yellow-400 text-slate-950 font-black text-xs tracking-wide uppercase mb-2">
@@ -1283,24 +1296,29 @@ const handleExportCSV = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 self-start">
-              <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 p-1 rounded-xl">
+              <div className="flex flex-wrap items-center gap-2 bg-slate-900 border border-slate-800 p-1 rounded-xl">
                 <button
                   onClick={() => setAdminTab('ledger')}
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    adminTab === 'ledger'
-                      ? 'bg-slate-800 text-amber-400 shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                    adminTab === 'ledger' ? 'bg-slate-800 text-amber-400 shadow-sm' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <Receipt className="w-4 h-4" />
                   Ledger Spreadsheet
                 </button>
                 <button
+                  onClick={() => setAdminTab('menu')}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    adminTab === 'menu' ? 'bg-slate-800 text-amber-400 shadow-sm' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Plus className="w-4 h-4" />
+                  Menu Items
+                </button>
+                <button
                   onClick={() => setAdminTab('packages')}
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    adminTab === 'packages'
-                      ? 'bg-slate-800 text-amber-400 shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                    adminTab === 'packages' ? 'bg-slate-800 text-amber-400 shadow-sm' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <Settings className="w-4 h-4" />
@@ -1311,7 +1329,14 @@ const handleExportCSV = () => {
               <button
                 onClick={() => {
                   setChangePassMsg({ type: '', text: '' });
-                  setChangePassForm({ current: '', newId: adminCredentials.id, newPass: '', confirmPass: '', adminName: adminCredentials.name || 'Shree Rudra Store', whatsappNumber: adminCredentials.whatsappNumber || '4915908184854' });
+                  setChangePassForm({
+                    current: '',
+                    newId: adminCredentials.id,
+                    newPass: '',
+                    confirmPass: '',
+                    adminName: adminCredentials.name || 'Shree Rudra Store',
+                    whatsappNumber: adminCredentials.whatsappNumber || '4915908184854',
+                  });
                   setShowChangePassModal(true);
                 }}
                 title="Change Admin Login ID & Password"
@@ -1338,12 +1363,8 @@ const handleExportCSV = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Total Cash In (NPR)
-                    </span>
-                    <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400">
-                      <Banknote className="w-4 h-4" />
-                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Cash In (NPR)</span>
+                    <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400"><Banknote className="w-4 h-4" /></div>
                   </div>
                   <p className="text-2xl font-black text-sky-400">{formatNPR(totals.cashIn)}</p>
                   <p className="text-xs text-slate-500 mt-1">{filteredLedger.length} ledger rows</p>
@@ -1351,12 +1372,8 @@ const handleExportCSV = () => {
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Total Cost (Euro €)
-                    </span>
-                    <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
-                      <Euro className="w-4 h-4" />
-                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Cost (Euro €)</span>
+                    <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400"><Euro className="w-4 h-4" /></div>
                   </div>
                   <p className="text-2xl font-black text-amber-400">{formatEuro(totals.euro)}</p>
                   <p className="text-xs text-slate-500 mt-1">Supplier spend</p>
@@ -1364,45 +1381,28 @@ const handleExportCSV = () => {
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Total Investment (NPR)
-                    </span>
-                    <div className="p-2 rounded-lg bg-yellow-500/10 text-yellow-400">
-                      <Wallet className="w-4 h-4" />
-                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Investment (NPR)</span>
+                    <div className="p-2 rounded-lg bg-yellow-500/10 text-yellow-400"><Wallet className="w-4 h-4" /></div>
                   </div>
-                  <p className="text-2xl font-black text-yellow-400">
-                    {formatNPR(totals.investment)}
-                  </p>
+                  <p className="text-2xl font-black text-yellow-400">{formatNPR(totals.investment)}</p>
                   <p className="text-xs text-slate-500 mt-1">Euro × Euro Rate</p>
                 </div>
 
                 <div className="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 shadow-lg shadow-emerald-500/5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                      Total Profit (NPR)
-                    </span>
-                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
-                      <TrendingUp className="w-4 h-4" />
-                    </div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Total Profit (NPR)</span>
+                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><TrendingUp className="w-4 h-4" /></div>
                   </div>
-                  <p className="text-2xl font-black text-emerald-400">
-                    {formatNPR(totals.profit, 1)}
-                  </p>
+                  <p className="text-2xl font-black text-emerald-400">{formatNPR(totals.profit, 1)}</p>
                   <p className="text-xs text-slate-400 mt-1">
-                    Margin:{' '}
-                    {totals.cashIn > 0
-                      ? ((totals.profit / totals.cashIn) * 100).toFixed(1)
-                      : '0.0'}
-                    %
+                    Margin: {totals.cashIn > 0 ? ((totals.profit / totals.cashIn) * 100).toFixed(1) : '0.0'}%
                   </p>
                 </div>
               </div>
 
-              {/* Editable Global Euro Rate & Toolbar */}
+              {/* Toolbar */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  {/* Search */}
                   <div className="relative flex-1 min-w-[200px]">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
@@ -1414,7 +1414,6 @@ const handleExportCSV = () => {
                     />
                   </div>
 
-                  {/* Status Filter */}
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
@@ -1427,11 +1426,8 @@ const handleExportCSV = () => {
                     <option value="Cancelled">Cancelled</option>
                   </select>
 
-                  {/* Global Euro Rate */}
                   <div className="flex items-center gap-2 bg-slate-950 border border-amber-500/40 rounded-lg px-3 py-1.5">
-                    <span className="text-xs font-semibold text-amber-400 whitespace-nowrap">
-                      Global Euro Rate:
-                    </span>
+                    <span className="text-xs font-semibold text-amber-400 whitespace-nowrap">Global Euro Rate:</span>
                     <input
                       type="number"
                       step="0.01"
@@ -1443,7 +1439,6 @@ const handleExportCSV = () => {
                   </div>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={openAddModal}
@@ -1461,7 +1456,6 @@ const handleExportCSV = () => {
                   </button>
                   <button
                     onClick={resetLedgerToDefault}
-                    title="Reset ledger to original spreadsheet data"
                     className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors cursor-pointer border border-slate-700"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -1470,7 +1464,7 @@ const handleExportCSV = () => {
                 </div>
               </div>
 
-              {/* Explicit Spreadsheet Ledger Table */}
+              {/* Ledger Table */}
               <div className="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border-collapse min-w-[1050px]">
@@ -1483,11 +1477,11 @@ const handleExportCSV = () => {
                         <th className="py-3 px-3 text-right border-r border-amber-600/40">Euro rate</th>
                         <th className="py-3 px-3 text-right border-r border-amber-600/40">Euro</th>
                         <th className="py-3 px-3 text-right border-r border-amber-600/40">investment</th>
-                        <th className="py-3 px-3 text-right border-r border-amber-600/40 bg-emerald-400 text-slate-950">
-                          Profit in NPR
-                        </th>
+                        <th className="py-3 px-3 text-right border-r border-amber-600/40 bg-emerald-400 text-slate-950">Profit in NPR</th>
                         <th className="py-3 px-3 text-center border-r border-amber-600/40">Status</th>
                         <th className="py-3 px-3 text-center">Actions</th>
+                        <th className="py-3 px-3 text-center">Done</th>
+                        <th className="py-3 px-3 text-center">WA</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/80">
@@ -1499,31 +1493,29 @@ const handleExportCSV = () => {
                         const profit = cashIn - investment;
 
                         return (
-                          <tr
-                            key={row.id}
-                            className="hover:bg-slate-800/60 transition-colors"
-                          >
-                            <td className="py-2.5 px-3 font-mono text-xs text-slate-300 border-r border-slate-800 whitespace-nowrap">
-                              {row.date}
-                            </td>
+                          <tr key={row.id} className="hover:bg-slate-800/60 transition-colors">
+                            <td className="py-2.5 px-3 font-mono text-xs text-slate-300 border-r border-slate-800 whitespace-nowrap">{row.date}</td>
                             <td className="py-2.5 px-3 border-r border-slate-800">
-                              <div className="font-semibold text-white leading-tight">
-                                {row.customerName || 'Walk-in Customer'}
-                              </div>
-                              {(row.playerId || row.paymentMethod) && (
-                                <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
-                                  {row.playerId && (
-                                    <span className="font-mono text-amber-400/90">
-                                      ID: {row.playerId}
-                                    </span>
+                              <div className="flex items-center gap-2">
+                                {row.itemImage && (
+                                  <img
+                                    src={row.itemImage}
+                                    alt={row.uc}
+                                    className="w-7 h-7 rounded object-cover border border-slate-700 shrink-0"
+                                  />
+                                )}
+                                <div>
+                                  <div className="font-semibold text-white leading-tight">{row.customerName || 'Walk-in Customer'}</div>
+                                  {(row.playerId || row.paymentMethod) && (
+                                    <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+                                      {row.playerId && <span className="font-mono text-amber-400/90">ID: {row.playerId}</span>}
+                                      {row.paymentMethod && <span>• {row.paymentMethod}</span>}
+                                    </div>
                                   )}
-                                  {row.paymentMethod && <span>• {row.paymentMethod}</span>}
                                 </div>
-                              )}
+                              </div>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-bold text-amber-300 border-r border-slate-800 whitespace-nowrap">
-                              {row.uc}
-                            </td>
+                            <td className="py-2.5 px-3 text-right font-bold text-amber-300 border-r border-slate-800 whitespace-nowrap">{row.uc}</td>
                             <td className="py-2.5 px-3 text-right font-mono text-slate-100 border-r border-slate-800 whitespace-nowrap">
                               {cashIn > 0 ? formatNPR(cashIn) : '- NPR'}
                             </td>
@@ -1538,162 +1530,316 @@ const handleExportCSV = () => {
                             </td>
                             <td
                               className={`py-2.5 px-3 text-right font-mono font-bold border-r border-slate-800 whitespace-nowrap ${
-                                profit > 0
-                                  ? 'text-emerald-400 bg-emerald-500/5'
-                                  : profit < 0
-                                  ? 'text-rose-400 bg-rose-500/5'
-                                  : 'text-slate-400'
+                                profit > 0 ? 'text-emerald-400 bg-emerald-500/5' : profit < 0 ? 'text-rose-400 bg-rose-500/5' : 'text-slate-400'
                               }`}
                             >
-                              {cashIn === 0 && investment === 0
-                                ? '- NPR'
-                                : formatNPR(profit, 1)}
+                              {cashIn === 0 && investment === 0 ? '- NPR' : formatNPR(profit, 1)}
                             </td>
                             <td className="py-2.5 px-3 text-center border-r border-slate-800 whitespace-nowrap">
                               <select
                                 value={row.status}
                                 onChange={(e) => updateOrderStatus(row.id, e.target.value)}
-                                className={`px-2 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer focus:outline-none bg-slate-950 ${statusBadgeClass(
-                                  row.status
-                                )}`}
+                                className={`px-2 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer focus:outline-none bg-slate-950 ${statusBadgeClass(row.status)}`}
                               >
-                                <option value="Pending" className="bg-slate-900 text-amber-400">
-                                  Pending
-                                </option>
-                                <option value="Processing" className="bg-slate-900 text-sky-400">
-                                  Processing
-                                </option>
-                                <option value="Completed" className="bg-slate-900 text-emerald-400">
-                                  Completed
-                                </option>
-                                <option value="Cancelled" className="bg-slate-900 text-rose-400">
-                                  Cancelled
-                                </option>
+                                <option value="Pending" className="bg-slate-900 text-amber-400">Pending</option>
+                                <option value="Processing" className="bg-slate-900 text-sky-400">Processing</option>
+                                <option value="Completed" className="bg-slate-900 text-emerald-400">Completed</option>
+                                <option value="Cancelled" className="bg-slate-900 text-rose-400">Cancelled</option>
                               </select>
                             </td>
                             <td className="py-2.5 px-3 text-center whitespace-nowrap">
                               <div className="inline-flex items-center gap-1">
-                                <button
-                                  onClick={() => openEditModal(row)}
-                                  title="Edit entry"
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 transition-colors cursor-pointer"
-                                >
+                                <button onClick={() => openEditModal(row)} title="Edit entry" className="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800 transition-colors cursor-pointer">
                                   <Edit3 className="w-4 h-4" />
                                 </button>
-                                <button
-                  type="button"
-                  onClick={() => setDetailOrder(row)}
-                  title="View order details & receipt"
-                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium cursor-pointer whitespace-nowrap"
-                >
-                  Details
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openBuyerCompletedWhatsApp(row)}
-                  title="Send Order Completed on WhatsApp"
-                  className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
-                >
-                  WA Done
-                </button>
-                <button
-                                  onClick={() => handleDeleteEntry(row.id)}
-                                  title="Delete entry"
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer"
-                                >
+                                <button type="button" onClick={() => setDetailOrder(row)} title="View order details & receipt" className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium cursor-pointer whitespace-nowrap">
+                                  Details
+                                </button>
+                                <button type="button" onClick={() => openBuyerCompletedWhatsApp(row)} title="Send Order Completed on WhatsApp" className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium cursor-pointer whitespace-nowrap">
+                                  WA Done
+                                </button>
+                                <button onClick={() => handleDeleteEntry(row.id)} title="Delete entry" className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
                             </td>
-                          {/* DONE_WA_CELLS */}
-                <td className="py-2 px-3 text-center whitespace-nowrap">
-                  <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs">
-                    <input
-                      type="checkbox"
-                      checked={row.status === 'Completed' || Boolean(row.completed)}
-                      onChange={() => toggleOrderDone(row)}
-                      className="h-4 w-4 accent-emerald-500"
-                    />
-                    <span>Done</span>
-                  </label>
-                </td>
-                <td className="py-2 px-3 text-center whitespace-nowrap">
-                  {adminCredentials?.whatsappNumber ? (
-                    <a
-                      href={`https://wa.me/${String(adminCredentials.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(
-                        [
-                          `Order: ${row.id || '-'}`,
-                          `Date: ${row.date || '-'}`,
-                          `Customer: ${row.customerName || '-'}`,
-                          `Player ID: ${row.playerId || '-'}`,
-                          `Payment: ${row.paymentMethod || '-'}`,
-                          `Amount: ${row.euro || 0} EUR / ${row.cashIn || 0} NPR`,
-                          `Status: ${row.status || (row.completed ? 'Completed' : 'Pending')}`,
-                          row.note ? `Note: ${row.note}` : '',
-                        ].filter(Boolean).join('\n')
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-medium"
-                    >
-                      WhatsApp
-                    </a>
-                  ) : (
-                    <span className="text-xs text-slate-500">-</span>
-                  )}
-                </td>
-</tr>
+                            <td className="py-2 px-3 text-center whitespace-nowrap">
+                              <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs">
+                                <input
+                                  type="checkbox"
+                                  checked={row.status === 'Completed' || Boolean(row.completed)}
+                                  onChange={() => toggleOrderDone(row)}
+                                  className="h-4 w-4 accent-emerald-500"
+                                />
+                                <span>Done</span>
+                              </label>
+                            </td>
+                            <td className="py-2 px-3 text-center whitespace-nowrap">
+                              {adminCredentials?.whatsappNumber ? (
+                                <a
+                                  href={`https://wa.me/${String(adminCredentials.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(
+                                    [
+                                      `Order: ${row.id || '-'}`,
+                                      `Date: ${row.date || '-'}`,
+                                      `Customer: ${row.customerName || '-'}`,
+                                      `Player ID: ${row.playerId || '-'}`,
+                                      `Payment: ${row.paymentMethod || '-'}`,
+                                      `Amount: ${row.euro || 0} EUR / ${row.cashIn || 0} NPR`,
+                                      `Status: ${row.status || (row.completed ? 'Completed' : 'Pending')}`,
+                                      row.note ? `Note: ${row.note}` : '',
+                                    ].filter(Boolean).join('\n')
+                                  )}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-block px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-medium"
+                                >
+                                  WhatsApp
+                                </a>
+                              ) : (
+                                <span className="text-xs text-slate-500">-</span>
+                              )}
+                            </td>
+                          </tr>
                         );
                       })}
                       {filteredLedger.length === 0 && (
                         <tr>
-                          <td colSpan={10} className="py-10 text-center text-slate-400">
+                          <td colSpan={12} className="py-10 text-center text-slate-400">
                             No ledger entries match your search/filter.
                           </td>
                         </tr>
                       )}
                     </tbody>
 
-                    {/* Sticky Total Footer styled like spreadsheet */}
                     <tfoot className="sticky bottom-0 z-10 border-t-2 border-slate-950 font-black text-xs sm:text-sm">
                       <tr>
-                        <td
-                          colSpan={3}
-                          className="py-3.5 px-3 bg-yellow-400 text-slate-950 uppercase tracking-wider border-r border-slate-900"
-                        >
-                          Total
-                        </td>
-                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">
-                          {formatNPR(totals.cashIn)}
-                        </td>
-                        <td className="py-3.5 px-3 text-right bg-yellow-400 text-slate-950 border-r border-slate-900">
-                          —
-                        </td>
-                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">
-                          {formatEuro(totals.euro)}
-                        </td>
-                        <td className="py-3.5 px-3 text-right font-mono bg-yellow-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">
-                          {formatNPR(totals.investment)}
-                        </td>
-                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">
-                          {formatNPR(totals.profit, 1)}
-                        </td>
-                        <td
-                          colSpan={2}
-                          className="py-3.5 px-3 text-center bg-yellow-400 text-slate-950"
-                        >
-                          {filteredLedger.length} Rows
-                        </td>
+                        <td colSpan={3} className="py-3.5 px-3 bg-yellow-400 text-slate-950 uppercase tracking-wider border-r border-slate-900">Total</td>
+                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">{formatNPR(totals.cashIn)}</td>
+                        <td className="py-3.5 px-3 text-right bg-yellow-400 text-slate-950 border-r border-slate-900">—</td>
+                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">{formatEuro(totals.euro)}</td>
+                        <td className="py-3.5 px-3 text-right font-mono bg-yellow-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">{formatNPR(totals.investment)}</td>
+                        <td className="py-3.5 px-3 text-right font-mono bg-sky-400 text-slate-950 border-r border-slate-900 whitespace-nowrap">{formatNPR(totals.profit, 1)}</td>
+                        <td colSpan={4} className="py-3.5 px-3 text-center bg-yellow-400 text-slate-950">{filteredLedger.length} Rows</td>
                       </tr>
                     </tfoot>
                   </table>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 mt-3 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5" />
-                Tip: Change any Status dropdown (Pending / Processing / Completed / Cancelled) to immediately update what the customer sees in Track Order. All changes are auto-saved to your browser.
-              </p>
             </>
+          ) : adminTab === 'menu' ? (
+            /* ==================== MENU ITEMS & GAMES SUB-TAB ==================== */
+            <div className="space-y-6">
+              {/* 1. Neues Spiel hinzufügen */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                <h3 className="text-base font-bold text-white mb-1 flex items-center gap-2">
+                  <Gamepad2 className="w-5 h-5 text-amber-400" />
+                  Neues Spiel / Kategorie hinzufügen
+                </h3>
+                <p className="text-xs text-slate-400 mb-4">
+                  Jedes neue Spiel erscheint automatisch als Tab auf der Customer-Seite und im Dropdown unten.
+                </p>
+                <form onSubmit={handleAddGame} className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <input
+                    required
+                    type="text"
+                    value={newGameName}
+                    onChange={(e) => setNewGameName(e.target.value)}
+                    placeholder="Spielname (z. B. Valorant VP)"
+                    className="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                  />
+                  <input
+                    type="text"
+                    value={newGameImage}
+                    onChange={(e) => setNewGameImage(e.target.value)}
+                    placeholder="Bild-Pfad (optional, z. B. /images/products/valorant.jpg)"
+                    className="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer"
+                  >
+                    + Spiel hinzufügen
+                  </button>
+                </form>
+              </div>
+
+              {/* 2. Neuen Artikel (Menu Item) mit Bild hinzufügen */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                  <Plus className="w-5 h-5 text-emerald-400" />
+                  Neuen Artikel (Menu Item) hinzufügen
+                </h3>
+                <form onSubmit={handleAddMenuItem} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Spiel / Kategorie *</label>
+                    <select
+                      value={menuItemForm.category}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, category: e.target.value })}
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {games.map((g) => (
+                        <option key={g.id} value={g.name}>{g.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Artikel-Name *</label>
+                    <input
+                      required
+                      type="text"
+                      value={menuItemForm.label}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, label: e.target.value })}
+                      placeholder="z. B. 660 UC"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Kurz-Wert (UC/Code)</label>
+                    <input
+                      type="text"
+                      value={menuItemForm.ucValue}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, ucValue: e.target.value })}
+                      placeholder="z. B. 660"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Badge (optional)</label>
+                    <input
+                      type="text"
+                      value={menuItemForm.badge}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, badge: e.target.value })}
+                      placeholder="z. B. Popular, Hot"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Verkaufspreis (NPR) *</label>
+                    <input
+                      required
+                      type="number"
+                      value={menuItemForm.cashIn}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, cashIn: e.target.value })}
+                      placeholder="1550"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Einkaufspreis (€)</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      value={menuItemForm.euroCost}
+                      onChange={(e) => setMenuItemForm({ ...menuItemForm, euroCost: e.target.value })}
+                      placeholder="8.25"
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-amber-300 font-mono focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Bild-Pfad oder URL</label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={menuItemForm.image}
+                        onChange={(e) => setMenuItemForm({ ...menuItemForm, image: e.target.value })}
+                        placeholder="/images/products/pubg-uc.jpg"
+                        className="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
+                      />
+                      {menuItemForm.image && (
+                        <img
+                          src={menuItemForm.image}
+                          alt="Preview"
+                          className="w-10 h-10 rounded-lg object-cover border border-slate-700 shrink-0"
+                        />
+                      )}
+                    </div>
+                  </div>
+                  <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold cursor-pointer"
+                    >
+                      + Artikel speichern
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              {/* 3. Bestehende Artikel mit Bild & Filter */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div className="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-base font-bold text-white">Alle Menu Items ({packages.length})</h3>
+                  <select
+                    value={menuFilterGame}
+                    onChange={(e) => setMenuFilterGame(e.target.value)}
+                    className="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="All">Alle Spiele</option>
+                    {games.map((g) => (
+                      <option key={g.id} value={g.name}>{g.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm border-collapse min-w-[750px]">
+                    <thead>
+                      <tr className="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+                        <th className="py-3 px-4 text-left">Bild</th>
+                        <th className="py-3 px-4 text-left">Spiel</th>
+                        <th className="py-3 px-4 text-left">Artikel</th>
+                        <th className="py-3 px-4 text-left">Bild-Pfad / URL</th>
+                        <th className="py-3 px-4 text-right">Preis (NPR)</th>
+                        <th className="py-3 px-4 text-center">Aktion</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800">
+                      {packages
+                        .filter((p) => menuFilterGame === 'All' || p.category === menuFilterGame)
+                        .map((pkg) => (
+                          <tr key={pkg.id} className="hover:bg-slate-800/40">
+                            <td className="py-2.5 px-4">
+                              {pkg.image ? (
+                                <img
+                                  src={pkg.image}
+                                  alt={pkg.label}
+                                  className="w-10 h-10 rounded-lg object-cover border border-slate-700"
+                                />
+                              ) : (
+                                <div className="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500">
+                                  <Gamepad2 className="w-5 h-5" />
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-4 text-xs text-slate-300">{pkg.category}</td>
+                            <td className="py-2.5 px-4 font-bold text-white">{pkg.label}</td>
+                            <td className="py-2.5 px-4">
+                              <input
+                                type="text"
+                                value={pkg.image || ''}
+                                onChange={(e) => updatePackageText(pkg.id, 'image', e.target.value)}
+                                placeholder="/images/products/..."
+                                className="w-full min-w-[180px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                              />
+                            </td>
+                            <td className="py-2.5 px-4 text-right font-mono text-emerald-400">
+                              {formatNPR(pkg.cashIn, 0)}
+                            </td>
+                            <td className="py-2.5 px-4 text-center">
+                              <button
+                                onClick={() => handleDeleteMenuItem(pkg.id)}
+                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 cursor-pointer"
+                                title="Artikel löschen"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           ) : (
             /* ==================== PACKAGES & COSTS SUB-TAB ==================== */
             <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
@@ -1740,14 +1886,8 @@ const handleExportCSV = () => {
                               className="w-24 text-right bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono text-sm focus:outline-none focus:border-amber-500"
                             />
                           </td>
-                          <td className="py-3 px-4 text-right font-mono text-slate-300">
-                            {formatNPR(inv)}
-                          </td>
-                          <td
-                            className={`py-3 px-4 text-right font-mono font-bold ${
-                              prof >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                            }`}
-                          >
+                          <td className="py-3 px-4 text-right font-mono text-slate-300">{formatNPR(inv)}</td>
+                          <td className={`py-3 px-4 text-right font-mono font-bold ${prof >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                             {formatNPR(prof, 1)}
                           </td>
                         </tr>
@@ -1764,12 +1904,10 @@ const handleExportCSV = () => {
       {/* ==================== ORDER FORM MODAL (CUSTOMER) ==================== */}
       {selectedPackage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden animate-fadeIn">
+          <div className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
             <div className="p-5 bg-gradient-to-r from-amber-500/20 to-slate-900 border-b border-slate-800 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider">
-                  Complete Your Order
-                </p>
+                <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider">Complete Your Order</p>
                 <h3 className="text-xl font-black text-white flex items-center gap-2">
                   {selectedPackage.label}
                   <span className="text-emerald-400 text-base font-bold">
@@ -1777,34 +1915,21 @@ const handleExportCSV = () => {
                   </span>
                 </h3>
               </div>
-              <button
-                onClick={() => setSelectedPackage(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
-              >
+              <button onClick={() => setSelectedPackage(null)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handlePlaceOrder} className="p-5 space-y-4">
-              {/* Quantity Selector */}
               <div className="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-4 py-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300">
-                    Quantity
-                  </label>
-                  <p className="text-[11px] text-slate-500">
-                    {formatNPR(selectedPackage.cashIn, 0)} each
-                  </p>
+                  <label className="block text-xs font-semibold text-slate-300">Quantity</label>
+                  <p className="text-[11px] text-slate-500">{formatNPR(selectedPackage.cashIn, 0)} each</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() =>
-                      setOrderForm((prev) => ({
-                        ...prev,
-                        quantity: Math.max(1, (prev.quantity || 1) - 1),
-                      }))
-                    }
+                    onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.max(1, (prev.quantity || 1) - 1) }))}
                     className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-base flex items-center justify-center transition-colors cursor-pointer"
                   >
                     −
@@ -1816,21 +1941,13 @@ const handleExportCSV = () => {
                     value={orderForm.quantity}
                     onChange={(e) => {
                       const val = parseInt(e.target.value, 10);
-                      setOrderForm((prev) => ({
-                        ...prev,
-                        quantity: isNaN(val) ? 1 : Math.min(99, Math.max(1, val)),
-                      }));
+                      setOrderForm((prev) => ({ ...prev, quantity: isNaN(val) ? 1 : Math.min(99, Math.max(1, val)) }));
                     }}
                     className="w-12 text-center py-1 bg-slate-900 border border-slate-700 rounded-lg text-sm font-bold text-white focus:outline-none focus:border-amber-500"
                   />
                   <button
                     type="button"
-                    onClick={() =>
-                      setOrderForm((prev) => ({
-                        ...prev,
-                        quantity: Math.min(99, (prev.quantity || 1) + 1),
-                      }))
-                    }
+                    onClick={() => setOrderForm((prev) => ({ ...prev, quantity: Math.min(99, (prev.quantity || 1) + 1) }))}
                     className="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base flex items-center justify-center transition-colors cursor-pointer"
                   >
                     +
@@ -1840,65 +1957,28 @@ const handleExportCSV = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Customer Name *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={orderForm.customerName}
-                    onChange={(e) => setOrderForm({ ...orderForm, customerName: e.target.value })}
-                    placeholder="Your Full Name"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Customer Name *</label>
+                  <input required type="text" value={orderForm.customerName} onChange={(e) => setOrderForm({ ...orderForm, customerName: e.target.value })} placeholder="Your Full Name" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Player ID (UID) *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={orderForm.playerId}
-                    onChange={(e) => setOrderForm({ ...orderForm, playerId: e.target.value })}
-                    placeholder="e.g. 5123456789"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Player ID (UID) *</label>
+                  <input required type="text" value={orderForm.playerId} onChange={(e) => setOrderForm({ ...orderForm, playerId: e.target.value })} placeholder="e.g. 5123456789" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    In-Game Name (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={orderForm.ign}
-                    onChange={(e) => setOrderForm({ ...orderForm, ign: e.target.value })}
-                    placeholder="e.g. RudraOP"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">In-Game Name (Optional)</label>
+                  <input type="text" value={orderForm.ign} onChange={(e) => setOrderForm({ ...orderForm, ign: e.target.value })} placeholder="e.g. RudraOP" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Contact / WhatsApp *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={orderForm.contact}
-                    onChange={(e) => setOrderForm({ ...orderForm, contact: e.target.value })}
-                    placeholder="98XXXXXXXX"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Contact / WhatsApp *</label>
+                  <input required type="text" value={orderForm.contact} onChange={(e) => setOrderForm({ ...orderForm, contact: e.target.value })} placeholder="98XXXXXXXX" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Payment Method
-                </label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Payment Method</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {['eSewa', 'Khalti', 'Bank Transfer', 'Cash'].map((method) => (
                     <button
@@ -1906,9 +1986,7 @@ const handleExportCSV = () => {
                       key={method}
                       onClick={() => setOrderForm({ ...orderForm, paymentMethod: method })}
                       className={`py-2 px-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                        orderForm.paymentMethod === method
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                          : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500'
+                        orderForm.paymentMethod === method ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500'
                       }`}
                     >
                       {method}
@@ -1918,37 +1996,12 @@ const handleExportCSV = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Transaction ID / Note (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={orderForm.txnNote}
-                  onChange={(e) => setOrderForm({ ...orderForm, txnNote: e.target.value })}
-                  placeholder="Enter reference code or remarks"
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                />
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Transaction ID / Note (Optional)</label>
+                <input type="text" value={orderForm.txnNote} onChange={(e) => setOrderForm({ ...orderForm, txnNote: e.target.value })} placeholder="Enter reference code or remarks" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedPackage(null)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
-                >
-                  Place Order — {formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)}
-                </button>
-              </div>
               <div className="mt-3">
-                <label className="block text-xs font-medium text-slate-300 mb-1">
-                  Payment Screenshot / Receipt (for this order)
-                </label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Payment Screenshot / Receipt (for this order)</label>
                 <input
                   type="file"
                   accept="image/*"
@@ -1956,12 +2009,17 @@ const handleExportCSV = () => {
                   className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-sky-300 hover:file:bg-slate-700 cursor-pointer"
                 />
                 {paymentScreenshot && (
-                  <img
-                    src={paymentScreenshot}
-                    alt="Receipt preview"
-                    className="mt-2 max-h-36 rounded-lg border border-slate-700 object-contain"
-                  />
+                  <img src={paymentScreenshot} alt="Receipt preview" className="mt-2 max-h-36 rounded-lg border border-slate-700 object-contain" />
                 )}
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <button type="button" onClick={() => setSelectedPackage(null)} className="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer">
+                  Cancel
+                </button>
+                <button type="submit" className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+                  Place Order — {formatNPR(selectedPackage.cashIn * (orderForm.quantity || 1), 0)}
+                </button>
               </div>
             </form>
           </div>
@@ -1977,42 +2035,24 @@ const handleExportCSV = () => {
             </div>
             <h3 className="text-xl font-black text-white mb-1">Order Placed Successfully!</h3>
             <p className="text-xs text-slate-400 mb-5">
-              Your order has been logged in the SHREE RUDRA STORE system as{' '}
-              <span className="text-amber-400 font-semibold">Pending</span>.
+              Your order has been logged in the SHREE RUDRA STORE system as <span className="text-amber-400 font-semibold">Pending</span>.
             </p>
 
             <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 text-left space-y-2.5 text-sm mb-5">
               <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                 <span className="text-slate-400">Order ID</span>
-                <button
-                  onClick={() => copyOrderId(orderReceipt.id)}
-                  className="flex items-center gap-1.5 font-mono font-bold text-amber-400 hover:text-amber-300 cursor-pointer"
-                >
+                <button onClick={() => copyOrderId(orderReceipt.id)} className="flex items-center gap-1.5 font-mono font-bold text-amber-400 hover:text-amber-300 cursor-pointer">
                   {orderReceipt.id}
                   {copiedId ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Package</span>
-                <span className="font-bold text-white">{orderReceipt.packageLabel}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Customer</span>
-                <span className="text-white">{orderReceipt.customerName}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Player ID</span>
-                <span className="font-mono text-white">{orderReceipt.playerId}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Payment</span>
-                <span className="text-white">{orderReceipt.paymentMethod}</span>
-              </div>
+              <div className="flex justify-between"><span className="text-slate-400">Package</span><span className="font-bold text-white">{orderReceipt.packageLabel}</span></div>
+              <div className="flex justify-between"><span className="text-slate-400">Customer</span><span className="text-white">{orderReceipt.customerName}</span></div>
+              <div className="flex justify-between"><span className="text-slate-400">Player ID</span><span className="font-mono text-white">{orderReceipt.playerId}</span></div>
+              <div className="flex justify-between"><span className="text-slate-400">Payment</span><span className="text-white">{orderReceipt.paymentMethod}</span></div>
               <div className="flex justify-between pt-2 border-t border-slate-800">
                 <span className="text-slate-400 font-semibold">Amount Payable</span>
-                <span className="font-black text-emerald-400">
-                  {formatNPR(orderReceipt.cashIn, 0)}
-                </span>
+                <span className="font-black text-emerald-400">{formatNPR(orderReceipt.cashIn, 0)}</span>
               </div>
             </div>
 
@@ -2033,10 +2073,7 @@ const handleExportCSV = () => {
               >
                 Track This Order
               </button>
-              <button
-                onClick={() => setOrderReceipt(null)}
-                className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer"
-              >
+              <button onClick={() => setOrderReceipt(null)} className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer">
                 Done
               </button>
             </div>
@@ -2049,13 +2086,8 @@ const handleExportCSV = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
           <div className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
             <div className="p-5 border-b border-slate-800 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-white">
-                {editingEntry ? `Edit Entry (${editingEntry.id})` : 'Add Manual Ledger Entry'}
-              </h3>
-              <button
-                onClick={() => setShowEntryModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
-              >
+              <h3 className="text-lg font-bold text-white">{editingEntry ? `Edit Entry (${editingEntry.id})` : 'Add Manual Ledger Entry'}</h3>
+              <button onClick={() => setShowEntryModal(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -2064,110 +2096,49 @@ const handleExportCSV = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">Date</label>
-                  <input
-                    type="text"
-                    value={entryForm.date}
-                    onChange={(e) => setEntryForm({ ...entryForm, date: e.target.value })}
-                    placeholder="DD.MM.YYYY"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <input type="text" value={entryForm.date} onChange={(e) => setEntryForm({ ...entryForm, date: e.target.value })} placeholder="DD.MM.YYYY" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    UC / Package
-                  </label>
-                  <input
-                    type="text"
-                    value={entryForm.uc}
-                    onChange={(e) => setEntryForm({ ...entryForm, uc: e.target.value })}
-                    placeholder="e.g. 600, 1800, 8100"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">UC / Package</label>
+                  <input type="text" value={entryForm.uc} onChange={(e) => setEntryForm({ ...entryForm, uc: e.target.value })} placeholder="e.g. 600, 1800, 8100" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Customer Name
-                  </label>
-                  <input
-                    type="text"
-                    value={entryForm.customerName}
-                    onChange={(e) => setEntryForm({ ...entryForm, customerName: e.target.value })}
-                    placeholder="Customer Name"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Customer Name</label>
+                  <input type="text" value={entryForm.customerName} onChange={(e) => setEntryForm({ ...entryForm, customerName: e.target.value })} placeholder="Customer Name" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Player ID (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={entryForm.playerId}
-                    onChange={(e) => setEntryForm({ ...entryForm, playerId: e.target.value })}
-                    placeholder="Player ID"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Player ID (Optional)</label>
+                  <input type="text" value={entryForm.playerId} onChange={(e) => setEntryForm({ ...entryForm, playerId: e.target.value })} placeholder="Player ID" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Cash in (NPR)
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={entryForm.cashIn}
-                    onChange={(e) => setEntryForm({ ...entryForm, cashIn: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Cash in (NPR)</label>
+                  <input type="number" step="0.01" value={entryForm.cashIn} onChange={(e) => setEntryForm({ ...entryForm, cashIn: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Euro Rate
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={entryForm.euroRate}
-                    onChange={(e) => setEntryForm({ ...entryForm, euroRate: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Euro Rate</label>
+                  <input type="number" step="0.01" value={entryForm.euroRate} onChange={(e) => setEntryForm({ ...entryForm, euroRate: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Euro (€)
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={entryForm.euro}
-                    onChange={(e) => setEntryForm({ ...entryForm, euro: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500"
-                  />
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Euro (€)</label>
+                  <input type="number" step="0.01" value={entryForm.euro} onChange={(e) => setEntryForm({ ...entryForm, euro: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white font-mono focus:outline-none focus:border-amber-500" />
                 </div>
               </div>
 
-              {/* Live Formula Preview */}
               <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between text-xs font-mono">
                 <div>
                   <span className="text-slate-400">Investment: </span>
-                  <span className="text-yellow-300 font-bold">
-                    {formatNPR((parseFloat(entryForm.euro) || 0) * (parseFloat(entryForm.euroRate) || 0))}
-                  </span>
+                  <span className="text-yellow-300 font-bold">{formatNPR((parseFloat(entryForm.euro) || 0) * (parseFloat(entryForm.euroRate) || 0))}</span>
                 </div>
                 <div>
                   <span className="text-slate-400">Profit: </span>
                   <span className="text-emerald-400 font-bold">
-                    {formatNPR(
-                      (parseFloat(entryForm.cashIn) || 0) -
-                        (parseFloat(entryForm.euro) || 0) * (parseFloat(entryForm.euroRate) || 0),
-                      1
-                    )}
+                    {formatNPR((parseFloat(entryForm.cashIn) || 0) - (parseFloat(entryForm.euro) || 0) * (parseFloat(entryForm.euroRate) || 0), 1)}
                   </span>
                 </div>
               </div>
@@ -2175,11 +2146,7 @@ const handleExportCSV = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">Status</label>
-                  <select
-                    value={entryForm.status}
-                    onChange={(e) => setEntryForm({ ...entryForm, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
+                  <select value={entryForm.status} onChange={(e) => setEntryForm({ ...entryForm, status: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500">
                     <option value="Completed">Completed</option>
                     <option value="Processing">Processing</option>
                     <option value="Pending">Pending</option>
@@ -2187,14 +2154,8 @@ const handleExportCSV = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Payment Method
-                  </label>
-                  <select
-                    value={entryForm.paymentMethod}
-                    onChange={(e) => setEntryForm({ ...entryForm, paymentMethod: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Payment Method</label>
+                  <select value={entryForm.paymentMethod} onChange={(e) => setEntryForm({ ...entryForm, paymentMethod: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500">
                     <option value="eSewa">eSewa</option>
                     <option value="Khalti">Khalti</option>
                     <option value="Bank Transfer">Bank Transfer</option>
@@ -2204,17 +2165,8 @@ const handleExportCSV = () => {
               </div>
 
               <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowEntryModal(false)}
-                  className="px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer"
-                >
+                <button type="button" onClick={() => setShowEntryModal(false)} className="px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 cursor-pointer">Cancel</button>
+                <button type="submit" className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer">
                   {editingEntry ? 'Save Changes' : 'Add to Ledger'}
                 </button>
               </div>
@@ -2232,156 +2184,87 @@ const handleExportCSV = () => {
                 <KeyRound className="w-5 h-5 text-amber-400" />
                 Change Admin Credentials
               </h3>
-              <button
-                onClick={() => setShowChangePassModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
-              >
+              <button onClick={() => setShowChangePassModal(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleChangeCredentials} className="p-5 space-y-4">
               {changePassMsg.text && (
-                <div
-                  className={`p-3 rounded-xl text-xs font-semibold border ${
-                    changePassMsg.type === 'success'
-                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                      : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
-                  }`}
-                >
+                <div className={`p-3 rounded-xl text-xs font-semibold border ${changePassMsg.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-rose-500/10 border-rose-500/30 text-rose-400'}`}>
                   {changePassMsg.text}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Current Password *
-                </label>
-                <input
-                  required
-                  type="password"
-                  value={changePassForm.current}
-                  onChange={(e) => setChangePassForm({ ...changePassForm, current: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                />
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Current Password *</label>
+                <input required type="password" value={changePassForm.current} onChange={(e) => setChangePassForm({ ...changePassForm, current: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Admin Login ID
-                </label>
-                <input
-                  required
-                  type="text"
-                  value={changePassForm.newId}
-                  onChange={(e) => setChangePassForm({ ...changePassForm, newId: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                />
-              </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      Admin Name
-                    </label>
-                    <input
-                      type="text"
-                      value={changePassForm.adminName || ''}
-                      onChange={(e) => setChangePassForm({ ...changePassForm, adminName: e.target.value })}
-                      placeholder="Shree Rudra Store"
-                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      WhatsApp Number (country code, no + or spaces)
-                    </label>
-                    <input
-                      type="tel"
-                      value={changePassForm.whatsappNumber || ''}
-                      onChange={(e) => setChangePassForm({ ...changePassForm, whatsappNumber: e.target.value })}
-                      placeholder="4915908184854"
-                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  New Password (min 6 chars) *
-                </label>
-                <input
-                  required
-                  type="password"
-                  value={changePassForm.newPass}
-                  onChange={(e) => setChangePassForm({ ...changePassForm, newPass: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                />
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Admin Login ID</label>
+                <input required type="text" value={changePassForm.newId} onChange={(e) => setChangePassForm({ ...changePassForm, newId: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Confirm New Password *
-                </label>
-                <input
-                  required
-                  type="password"
-                  value={changePassForm.confirmPass}
-                  onChange={(e) => setChangePassForm({ ...changePassForm, confirmPass: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500"
-                />
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Admin Name</label>
+                <input type="text" value={changePassForm.adminName || ''} onChange={(e) => setChangePassForm({ ...changePassForm, adminName: e.target.value })} placeholder="Shree Rudra Store" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">WhatsApp Number (country code, no + or spaces)</label>
+                <input type="tel" value={changePassForm.whatsappNumber || ''} onChange={(e) => setChangePassForm({ ...changePassForm, whatsappNumber: e.target.value })} placeholder="4915908184854" className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">New Password (min 6 chars) *</label>
+                <input required type="password" value={changePassForm.newPass} onChange={(e) => setChangePassForm({ ...changePassForm, newPass: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Confirm New Password *</label>
+                <input required type="password" value={changePassForm.confirmPass} onChange={(e) => setChangePassForm({ ...changePassForm, confirmPass: e.target.value })} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
 
               <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowChangePassModal(false)}
-                  className="px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 cursor-pointer"
-                >
-                  Close
-                </button>
-                <button
-                  type="submit sfsdf"
-                  className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer"
-                >
-                  Update Credentials
-                </button>
+                <button type="button" onClick={() => setShowChangePassModal(false)} className="px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 cursor-pointer">Close</button>
+                <button type="submit" className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer">Update Credentials</button>
               </div>
             </form>
           </div>
         </div>
       )}
-    
+
+      {/* ==================== ORDER DETAIL MODAL ==================== */}
       {detailOrder && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
-          onClick={() => setDetailOrder(null)}
-        >
-          <div
-            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-5 text-slate-100 space-y-4 max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onClick={() => setDetailOrder(null)}>
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-5 text-slate-100 space-y-4 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
-                <h3 className="text-lg font-bold">Order & User Details</h3>
+                <h3 className="text-lg font-bold">Order &amp; User Details</h3>
                 <p className="text-xs text-slate-400">ID: {detailOrder.id || '-'}</p>
               </div>
-              <button
-                onClick={() => setDetailOrder(null)}
-                className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer"
-              >
-                Close
-              </button>
+              <button onClick={() => setDetailOrder(null)} className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer">Close</button>
             </div>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div><span className="text-slate-400">Customer:</span> {detailOrder.customerName || '-'}</div>
               <div><span className="text-slate-400">Player ID:</span> {detailOrder.playerId || '-'}</div>
               <div><span className="text-slate-400">Date:</span> {detailOrder.date || '-'}</div>
               <div><span className="text-slate-400">Payment:</span> {detailOrder.paymentMethod || '-'}</div>
-              <div><span className="text-slate-400">Package:</span> {detailOrder.ucDisplay || detailOrder.packageName || '-'}</div>
+              <div><span className="text-slate-400">Package:</span> {detailOrder.ucDisplay || detailOrder.packageName || detailOrder.uc || '-'}</div>
               <div><span className="text-slate-400">Status:</span> {detailOrder.status || (detailOrder.completed ? 'Completed' : 'Pending')}</div>
               <div><span className="text-slate-400">EUR:</span> {detailOrder.euro ?? 0}</div>
               <div><span className="text-slate-400">Cash In:</span> {detailOrder.cashIn ?? 0}</div>
             </div>
+            {detailOrder.itemImage && (
+              <div className="flex items-center gap-3 bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                <img src={detailOrder.itemImage} alt={detailOrder.uc} className="w-12 h-12 rounded-lg object-cover border border-slate-700" />
+                <div className="text-xs">
+                  <div className="font-bold text-white">{detailOrder.uc}</div>
+                  <div className="text-slate-400">{detailOrder.category || ''}</div>
+                </div>
+              </div>
+            )}
             {detailOrder.note && (
               <div className="text-sm bg-slate-950/70 border border-slate-800 rounded-xl p-3">
                 <span className="text-slate-400">Note: </span>{detailOrder.note}
@@ -2389,15 +2272,15 @@ const handleExportCSV = () => {
             )}
             <div className="space-y-2">
               <div className="text-sm font-semibold text-slate-300">Uploaded Receipt / Screenshot</div>
-              {((detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot)) ? (
+              {(detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot) ? (
                 <div className="space-y-2">
                   <img
-                    src={(detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot)}
+                    src={detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot}
                     alt="Payment receipt"
                     className="w-full max-h-96 object-contain rounded-xl border border-slate-800 bg-slate-950"
                   />
                   <a
-                    href={(detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot)}
+                    href={detailOrder.paymentScreenshot || detailOrder.items?.[0]?.paymentScreenshot || detailOrder.receiptImage || detailOrder.screenshot}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-block text-xs text-sky-400 underline"
@@ -2410,23 +2293,16 @@ const handleExportCSV = () => {
               )}
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
-              <button
-                  type="button"
-                  onClick={() => openBuyerCompletedWhatsApp(detailOrder)}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
-                >
-                  Order Completed (WhatsApp)
-                </button>
-                <button
-                onClick={() => handleDeleteEntry(detailOrder.id)}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold cursor-pointer"
-              >
+              <button type="button" onClick={() => openBuyerCompletedWhatsApp(detailOrder)} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+                Order Completed (WhatsApp)
+              </button>
+              <button onClick={() => handleDeleteEntry(detailOrder.id)} className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold cursor-pointer">
                 Delete Transaction
               </button>
             </div>
           </div>
         </div>
       )}
-</div>
+    </div>
   );
 }
